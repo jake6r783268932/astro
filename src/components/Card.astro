@@ -1,0 +1,33 @@
+---
+// DEV NOTE: THIS IS ONE CARD (the "main component" in Figma terms)
+// The card looks the same every time. Only the icon and the title change.
+// Those changing parts are called "props" (like component properties in Figma).
+
+// DEV NOTE: "interface Props" is a list of the props this card accepts, and what type they are.
+// It's optional, but your code editor uses it to warn you if you forget one or make a typo.
+//   title = text (a "string")
+//   icon  = an image file you imported (Astro calls that "ImageMetadata")
+interface Props {
+  title: string;
+  icon: ImageMetadata;
+}
+
+// DEV NOTE: Here we "unpack" the props so we can use them below as {title} and {icon}.
+const { title, icon } = Astro.props;
+---
+
+<!--
+  DEV NOTE: THE CARD
+  bg-breath       = cream background (Figma "color/breath")
+  rounded-[20px]  = corner radius 20 (same as Figma)
+  p-10            = 40px padding all around
+  flex flex-col justify-between = icon at the top, title at the bottom (auto layout, vertical, space between)
+  aspect-[340/453] = always keeps the same shape as in Figma, however wide the card gets
+-->
+<article class="flex aspect-[340/453] flex-col justify-between rounded-[20px] bg-breath p-10">
+  <!-- DEV NOTE: The icon. alt="" because it's only decoration. The title already says what the card is about. -->
+  <img src={icon.src} width={icon.width} height={icon.height} alt="" />
+
+  <!-- DEV NOTE: The title. display-md = Cormorant Garamond italic, 40px. -->
+  <h3 class="display-md text-soil">{title}</h3>
+</article>

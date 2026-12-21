@@ -1,1 +1,142 @@
 @import "tailwindcss";
+
+/*
+  DEV NOTE: HOW THIS FILE WORKS
+  This file is your design system. Think of it as your Figma variables + text styles.
+  Everything inside @theme becomes a Tailwind class you can use in your HTML.
+
+  The first word decides what kind of class you get:
+    --color-soil       ->  text-soil, bg-soil, border-soil
+    --font-display     ->  font-display
+    --text-display-xl  ->  text-display-xl
+
+  Values come from Figma (frame "What to expect from your first session").
+  Figma px are written as rem here: 1rem = 16px. So 104px = 6.5rem, 18px = 1.125rem.
+*/
+
+@theme {
+  /* ---------- COLOURS ---------- */
+  /* From Figma variable "color/soil". Use it like: text-soil or bg-soil */
+  --color-soil: #23200e;
+  /* From Figma "color/ember" (the orange button). Use it like: bg-ember */
+  --color-ember: #fb7129;
+  /* From Figma "color/white". Use it like: bg-white */
+  --color-white: #ffffff;
+  /* From Figma "color/breath" (the cream cards). Use it like: bg-breath */
+  --color-breath: #f4eedb;
+  /* The light blue section background. NOTE: in Figma this is NOT a variable yet (just #96c3da).
+     We gave it a name here anyway, so we don't type the hex code everywhere. Use it like: bg-sky */
+  --color-sky: #96c3da;
+
+  /* ---------- TEXT SIZES ---------- */
+  /* display-xl: the big italic heading. 104px, line height 70%, letter spacing -6% */
+  --text-display-xl: 6.5rem;
+  --text-display-xl--line-height: 0.7;
+  --text-display-xl--letter-spacing: -0.06em;
+  --text-display-xl--font-weight: 400;
+
+  /* display-lg: section heading. 80px, line height 75%, letter spacing -4% */
+  --text-display-lg: 5rem;
+  --text-display-lg--line-height: 0.75;
+  --text-display-lg--letter-spacing: -0.04em;
+  --text-display-lg--font-weight: 400;
+
+  /* display-md: card titles. 40px, line height 70%, letter spacing -4% */
+  --text-display-md: 2.5rem;
+  --text-display-md--line-height: 0.7;
+  --text-display-md--letter-spacing: -0.04em;
+  --text-display-md--font-weight: 400;
+
+  /* body-md: intro text next to a heading. 16px, line height 150%, letter spacing -1%, Medium (500) */
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5;
+  --text-body-md--letter-spacing: -0.01em;
+  --text-body-md--font-weight: 500;
+
+  /* body-rg: normal paragraph text. 18px, line height 150%, letter spacing -1% */
+  --text-body-rg: 1.125rem;
+  --text-body-rg--line-height: 1.5;
+  --text-body-rg--letter-spacing: -0.01em;
+  --text-body-rg--font-weight: 400;
+
+  /* body-sm: smaller text, used in the header menu and button. 16px, line height 140%, letter spacing -2% */
+  --text-body-sm: 1rem;
+  --text-body-sm--line-height: 1.4;
+  --text-body-sm--letter-spacing: -0.02em;
+  --text-body-sm--font-weight: 400;
+}
+
+/*
+  DEV NOTE: FONTS
+  The fonts are downloaded by Astro (see astro.config.mjs).
+  Here we give them simple names for Tailwind: font-display and font-body.
+  We use "@theme inline" (not plain @theme) because these point to another variable
+  (the one Astro made). That's what Tailwind and Astro's docs tell you to do.
+*/
+@theme inline {
+  --font-display: var(--font-cormorant), serif;
+  --font-body: var(--font-manrope), sans-serif;
+}
+
+/*
+  DEV NOTE: TEXT STYLES (like Figma text styles)
+  One class = font + size + line height + letter spacing, all in one go.
+
+  How to use:
+    <h1 class="display-xl">Big heading</h1>
+    <p class="body-rg">Normal text</p>
+
+  You can add a colour too:  class="display-xl text-soil"
+  Works with screen sizes:   class="text-4xl md:display-xl"
+*/
+@utility display-xl {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-xl);
+  line-height: var(--text-display-xl--line-height);
+  letter-spacing: var(--text-display-xl--letter-spacing);
+  font-weight: var(--text-display-xl--font-weight);
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-lg);
+  line-height: var(--text-display-lg--line-height);
+  letter-spacing: var(--text-display-lg--letter-spacing);
+  font-weight: var(--text-display-lg--font-weight);
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-md);
+  line-height: var(--text-display-md--line-height);
+  letter-spacing: var(--text-display-md--letter-spacing);
+  font-weight: var(--text-display-md--font-weight);
+}
+
+@utility body-md {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md--line-height);
+  letter-spacing: var(--text-body-md--letter-spacing);
+  font-weight: var(--text-body-md--font-weight);
+}
+
+@utility body-rg {
+  font-family: var(--font-body);
+  font-size: var(--text-body-rg);
+  line-height: var(--text-body-rg--line-height);
+  letter-spacing: var(--text-body-rg--letter-spacing);
+  font-weight: var(--text-body-rg--font-weight);
+}
+
+/* body-sm: add "font-semibold" to make it bold-ish, like the header button */
+@utility body-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  letter-spacing: var(--text-body-sm--letter-spacing);
+  font-weight: var(--text-body-sm--font-weight);
+}

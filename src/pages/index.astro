@@ -1,20 +1,22 @@
 ---
 import "../styles/global.css";
+// DEV NOTE: "Font" is Astro's tool that loads the fonts we listed in astro.config.mjs.
+import { Font } from "astro:assets";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeelingsSection from "../components/FeelingsSection.astro";
+import BreathworkSection from "../components/BreathworkSection.astro";
+import BenefitsSection from "../components/BenefitsSection.astro";
+const pageTitle = "Home Page";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<a href="/">Home</a>
-        <a href="/about/">About</a>
-        <a href="/blog/">Blog</a>
-		<h1 class="text-3xl font-bold underline">Test</h1>
-	</body>
-</html>
+<BaseLayout pageTitle={pageTitle}>
+	<h2>My awesome blog subtitle</h2>
+	<!-- DEV NOTE: The "Do you feel disconnected" section with 4 cards (src/components/FeelingsSection.astro) -->
+	<FeelingsSection />
+	<!-- DEV NOTE: Photo + "How breathwork can help you" (src/components/BreathworkSection.astro) -->
+	<BreathworkSection />
+	<!-- DEV NOTE: "What breathing can do for you" with 3 columns (src/components/BenefitsSection.astro) -->
+	<BenefitsSection />
+</BaseLayout>
