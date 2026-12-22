@@ -9,25 +9,14 @@
 //   icon  = an image file you imported (Astro calls that "ImageMetadata")
 interface Props {
   title: string;
-  icon: ImageMetadata;
+  iconUrl: string;
 }
 
-// DEV NOTE: Here we "unpack" the props so we can use them below as {title} and {icon}.
-const { title, icon } = Astro.props;
+const { title, iconUrl } = Astro.props;
 ---
 
-<!--
-  DEV NOTE: THE CARD
-  bg-breath       = cream background (Figma "color/breath")
-  rounded-[20px]  = corner radius 20 (same as Figma)
-  p-10            = 40px padding all around
-  flex flex-col justify-between = icon at the top, title at the bottom (auto layout, vertical, space between)
-  aspect-[340/453] = always keeps the same shape as in Figma, however wide the card gets
--->
-<article class="flex aspect-[340/453] flex-col justify-between rounded-[20px] bg-breath p-10">
-  <!-- DEV NOTE: The icon. alt="" because it's only decoration. The title already says what the card is about. -->
-  <img src={icon.src} width={icon.width} height={icon.height} alt="" />
+<article class="flex items-start aspect-[340/453] flex-col justify-between rounded-[20px] bg-breath p-10">
+  <img class="h-8" src={iconUrl} alt="" />
 
-  <!-- DEV NOTE: The title. display-md = Cormorant Garamond italic, 40px. -->
   <h3 class="display-md text-soil">{title}</h3>
 </article>

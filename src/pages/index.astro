@@ -9,14 +9,38 @@ import FeelingsSection from "../components/FeelingsSection.astro";
 import BreathworkSection from "../components/BreathworkSection.astro";
 import BenefitsSection from "../components/BenefitsSection.astro";
 const pageTitle = "Home Page";
+
+import { sanityClient } from "sanity:client";
+
+// DEV NOTE: Ask Sanity for the Benefits section.
+// GROQ in plain words:
+//   *[_type == "benefitsSection"][0]  = find the Benefits section, take the first one
+//   { title, cards[]{ ... } }         = give me only these fields
+//   "iconUrl": icon.asset->url        = follow the icon to the uploaded file, give me its web address
+const benefits = await sanityClient.fetch(`
+*[_id == "benefitsSection"][0]{
+    title,
+    cards[]{
+      title,
+      text,
+      "iconUrl": icon.asset->url
+    }
+  }
+`);
+
+const feelings = await sanityClient.fetch(`*[_type == "feelingsSection"][0]{
+  title,
+  desc,
+  cards[]{
+    title,
+    "iconUrl": icon.asset->url
+  }
+}`);
 ---
 
 <BaseLayout pageTitle={pageTitle}>
 	<h2>My awesome blog subtitle</h2>
-	<!-- DEV NOTE: The "Do you feel disconnected" section with 4 cards (src/components/FeelingsSection.astro) -->
-	<FeelingsSection />
-	<!-- DEV NOTE: Photo + "How breathwork can help you" (src/components/BreathworkSection.astro) -->
+	<FeelingsSection title={feelings.title} desc={feelings.desc} cards={feelings.cards} />
 	<BreathworkSection />
-	<!-- DEV NOTE: "What breathing can do for you" with 3 columns (src/components/BenefitsSection.astro) -->
-	<BenefitsSection />
+	<BenefitsSection title={benefits.title} cards={benefits.cards} />
 </BaseLayout>

@@ -3,6 +3,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import sanity from '@sanity/astro';
+import react from '@astrojs/react';
+
 // https://astro.build/config
 export default defineConfig({
   vite: {
@@ -34,5 +37,16 @@ export default defineConfig({
       weights: [400, 500, 600],
       styles: ['normal'],
     },
+  ],
+
+  integrations: [
+    sanity({
+      projectId: "tevs0dm8",
+      dataset: "production",
+      useCdn: false,
+      apiVersion: "2026-12-21",
+      injectTypes: true,
+    }),
+    react(),
   ],
 });

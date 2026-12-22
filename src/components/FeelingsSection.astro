@@ -3,58 +3,26 @@
 // It uses the Card component 4 times, like placing 4 instances of a Figma component.
 import Card from "./Card.astro";
 
-// DEV NOTE: Import the 4 icons (downloaded from Figma into src/assets/icons/).
-import stressIcon from "../assets/icons/stress.svg";
-import tensionIcon from "../assets/icons/tension.svg";
-import energyIcon from "../assets/icons/energy.svg";
-import clarityIcon from "../assets/icons/clarity.svg";
+interface Props {
+  title: string;
+  desc: string;
+  cards: {
+    title: string;
+    iconUrl: string;
+  }[];
+}
 
-// DEV NOTE: THE CONTENT OF THE CARDS
-// Each line = one card. Want a 5th card? Add a line here. No new HTML needed.
-// Later, this list could come from Sanity instead of being typed here.
-const cards = [
-  { title: "Stress & overwhelm", icon: stressIcon },
-  { title: "Emotional tension", icon: tensionIcon },
-  { title: "Low energy", icon: energyIcon },
-  { title: "Lack of clarity", icon: clarityIcon },
-  { title: "Kaylin", icon: clarityIcon },
-];
+const { title, desc, cards } = Astro.props;
 ---
 
-<!--
-  DEV NOTE: THE SECTION
-  bg-sky    = light blue background
-  px-6 md:px-16 = 24px padding left/right on phones, 64px from medium screens up (Figma desktop: 64)
-  pt-22 pb-31   = 88px top, 124px bottom (Figma: 87 and 124)
--->
 <section class="bg-sky px-6 pt-22 pb-31 md:px-16">
-
-  <!--
-    DEV NOTE: TOP ROW (heading left, text right)
-    On phones: stacked (flex-col). From medium screens (md:): side by side (md:flex-row).
-    md:justify-between = heading far left, text far right
-    md:items-end       = both line up at the bottom
-    gap-8              = 32px space between them when stacked
-  -->
   <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-    <!-- DEV NOTE: display-md on phones (40px), display-lg from medium screens up (80px). max-w = max width like in Figma (535px). -->
-    <h2 class="display-md max-w-[535px] text-soil md:display-lg">Do you feel disconnected from yourself?</h2>
+    <h2 class="display-md max-w-[535px] text-soil md:display-lg">{title}</h2>
 
-    <!-- DEV NOTE: body-md = Manrope Medium 16px. max-w-[424px] = same width as the text box in Figma. -->
-    <p class="body-md max-w-[424px] text-soil">
-      Modern life pushes us to perform nonstop. Stress and emotions build up, leaving us overwhelmed and tired.
-      Breathwork helps pause, reconnect, and listen to your body's needs.
-    </p>
+    <p class="body-md max-w-[424px] text-soil">{desc}</p>
   </div>
 
-  <!--
-    DEV NOTE: THE CARD GRID
-    mt-16 = 64px space above the cards
-    grid  = columns, gap-5 = 20px between cards (same as Figma)
-    1 column on phones, 2 from small screens (sm:), 4 from large screens (lg:)
-    .map() = "make a <Card> for every item in the cards list". Same trick as your skills list!
-  -->
   <div class="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {cards.map((card) => <Card title={card.title} icon={card.icon} />)}
+    {cards.map((card) => <Card title={card.title} iconUrl={card.iconUrl} />)}
   </div>
 </section>
