@@ -6,7 +6,7 @@
 // DEV NOTE: "interface Props" is a list of the props this card accepts, and what type they are.
 // It's optional, but your code editor uses it to warn you if you forget one or make a typo.
 //   title = text (a "string")
-//   icon  = an image file you imported (Astro calls that "ImageMetadata")
+//   iconUrl = the web address of the icon in Sanity (also a "string")
 interface Props {
   title: string;
   iconUrl: string;
@@ -15,8 +15,8 @@ interface Props {
 const { title, iconUrl } = Astro.props;
 ---
 
-<article class="flex items-start aspect-[340/453] flex-col justify-between rounded-[20px] bg-breath p-10">
-  <img class="h-8" src={iconUrl} alt="" />
+<article class="flex aspect-[340/453] flex-col items-start justify-between rounded-20 bg-breath p-2xl">
+  <img class="h-32 w-auto" src={iconUrl} alt="" />
 
-  <h3 class="display-md text-soil">{title}</h3>
+  <h3 class="display-2xs text-soil">{title}</h3>
 </article>

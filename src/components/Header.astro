@@ -1,50 +1,35 @@
 ---
-// DEV NOTE: This is the code fence. Code up here runs before the page is built.
-// We import the logo file so Astro can find it and give us its address (logo.src).
-import logo from "../assets/logo.svg";
 import Navigation from "./Navigation.astro";
+import Button from "./Button.astro";
+
+// DEV NOTE: overlay = true puts the header on top of the hero photo: see-through, with white text.
+// Without it you get the normal white bar, like on the other pages in Figma.
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 ---
 
 <!--
   DEV NOTE: THE HEADER
-  <header>  = the white bar at the top
-  flex      = auto layout (horizontal)
-  items-center    = everything lined up in the middle (vertically)
-  justify-between = logo left, menu middle, button right (space between)
-  px-6 py-4 = padding: 24px left/right, 16px top/bottom (same as Figma)
-  relative z-10   = keeps the header "on top" so nothing below can cover it
-  flex-wrap gap-4 = on small screens things move to a new line instead of falling off the screen
+  Phones: logo + button on the first row, menu below (order-last w-full).
+  From lg: logo left, menu in the middle, button right.
 -->
-<header class="relative z-10 flex flex-wrap items-center justify-between gap-4 bg-white px-6 py-4">
+<header
+  class:list={[
+    "z-10 flex flex-wrap items-center justify-between gap-rg px-rg py-sm",
+    overlay ? "absolute inset-x-0 top-0 text-white" : "relative bg-white text-soil",
+  ]}
+>
+  <!-- DEV NOTE: The logo is text in our display font, so it takes the header's text colour by itself -->
+  <div class="pl-xs lg:flex-1">
+    <a href="/" aria-label="Lynda Jayne, home" class="display-3xs tracking-[-0.06em]">Lynda Jayne</a>
+  </div>
 
-  <!-- DEV NOTE: The logo. It's a link back to the homepage. "alt" is what screen readers say. -->
-  <a href="/">
-    <img src={logo.src} width={logo.width} height={logo.height} alt="Lynda Jayne – home" />
-  </a>
+  <Navigation />
 
-  <!--
-    DEV NOTE: THE MENU
-    <nav> tells browsers and screen readers "this is the main menu".
-    body-sm  = our text style (Manrope 16px). text-soil = our dark brown colour.
-    gap-6    = 24px between the menu items (same as Figma)
-  -->
-<Navigation />
-
-  <!--
-    DEV NOTE: THE BUTTON ("Book a free call")
-    It's a link (<a>) styled like a button, because it takes you to another page.
-    bg-ember      = orange background
-    h-12          = 48px tall
-    px-5          = 20px padding left/right
-    rounded-full  = pill shape (Figma: radius 99)
-    font-semibold = SemiBold (600)
-    hover:opacity-90 = slightly see-through when you hover, so it feels clickable
-    It points to /contact/ for now. Change the href when the booking page exists.
-  -->
-  <a
-    href="/contact/"
-    class="body-sm inline-flex h-12 items-center justify-center rounded-full bg-ember px-5 font-semibold text-soil whitespace-nowrap hover:opacity-90"
-  >
-    Book a free call
-  </a>
+  <div class="flex justify-end lg:flex-1">
+    <Button href="/contact/">Book a free call</Button>
+  </div>
 </header>

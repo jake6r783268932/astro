@@ -1,0 +1,30 @@
+---
+// DEV NOTE: ONE BUTTON FOR THE WHOLE SITE (it's a link that looks like a button)
+// color = the "variant", like in Figma. size "lg" = the tall full-width one on the pricing cards.
+//   <Button href="/contact/">Book a free call</Button>
+//   <Button href="/contact/" color="breath">Plan a free intake</Button>
+interface Props {
+  href: string;
+  color?: "ember" | "breath" | "water";
+  size?: "md" | "lg";
+}
+
+const { href, color = "ember", size = "md" } = Astro.props;
+---
+
+<!-- DEV NOTE: <slot /> = the text you type between <Button> and </Button> -->
+<a
+  href={href}
+  class:list={[
+    "label inline-flex items-center justify-center rounded-full px-md text-center text-soil hover:opacity-90",
+    {
+      "bg-ember": color === "ember",
+      "bg-breath": color === "breath",
+      "bg-water": color === "water",
+      "min-h-48 py-xs": size === "md",
+      "min-h-64 w-full py-xs": size === "lg",
+    },
+  ]}
+>
+  <slot />
+</a>

@@ -1,6 +1,6 @@
 ---
-// DEV NOTE: THIS IS THE WHOLE SECTION (heading + intro text + 4 cards)
-// It uses the Card component 4 times, like placing 4 instances of a Figma component.
+// DEV NOTE: THIS IS THE WHOLE SECTION (heading + intro text + a row of cards)
+// It repeats the Card component for every card in Sanity, like instances of a Figma component.
 import Card from "./Card.astro";
 
 interface Props {
@@ -15,14 +15,40 @@ interface Props {
 const { title, desc, cards } = Astro.props;
 ---
 
-<section class="bg-sky px-6 pt-22 pb-31 md:px-16">
-  <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-    <h2 class="display-md max-w-[535px] text-soil md:display-lg">{title}</h2>
+<!--
+  DEV NOTE: THE GRID
+  page-grid = the 12 columns and the gutter from your Figma grid (see global.css).
+  The heading takes 5 columns, the text takes 4 and starts at column 9.
+-->
+<section class="flex flex-col gap-5xl bg-water pt-section-sm pb-5xl lg:pt-section-lg lg:pb-section-sm">
+  <div class="page-container">
+    <div class="page-grid gap-y-xl lg:items-end">
+      <h2 class="display-md lg:col-span-5">{title}</h2>
 
-    <p class="body-md max-w-[424px] text-soil">{desc}</p>
+      <p class="body-sm font-medium lg:col-span-4 lg:col-start-9">{desc}</p>
+    </div>
   </div>
 
-  <div class="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {cards.map((card) => <Card title={card.title} iconUrl={card.iconUrl} />)}
+  <!--
+    DEV NOTE: THE CARD ROW
+    One row that you scroll sideways, like in Figma. It works with any number of cards from Sanity.
+    overflow-x-auto = scroll sideways when the cards don't fit
+    snap-x          = a card always stops neatly at the edge
+    lg:w-[26%]      = a card is 26% of the row (Figma: 340 of 1312), so you see 3 and a half cards
+    tabindex="0"    = you can also scroll it with the arrow keys
+    data-lenis-prevent-horizontal = Lenis leaves sideways swipes in this row alone
+  -->
+  <div
+    class="page-container flex snap-x scroll-px-margin gap-gutter overflow-x-auto [scrollbar-width:none]"
+    role="region"
+    aria-label={title}
+    tabindex="0"
+    data-lenis-prevent-horizontal
+  >
+    {cards.map((card) => (
+      <div class="w-4/5 shrink-0 snap-start sm:w-2/5 lg:w-[26%]">
+        <Card title={card.title} iconUrl={card.iconUrl} />
+      </div>
+    ))}
   </div>
 </section>

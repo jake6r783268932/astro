@@ -1,0 +1,62 @@
+---
+// DEV NOTE: THE "FOUR SIMPLE STEPS" SECTION (timeline)
+// The steps are a list here, so the HTML for a step is written only once.
+import Button from "./Button.astro";
+
+const steps = [
+  {
+    title: "Breathe with me",
+    text: "We begin with a relaxed conversation about how you’re feeling, your intentions, and what you’d like to get out of the session.",
+  },
+  {
+    title: "Connect with your breath",
+    text: "You’ll be guided through Conscious Connected Breathing at a comfortable pace, allowing your breath to flow naturally without pauses.",
+  },
+  {
+    title: "Release and experience",
+    text: "As your body relaxes, you may begin to release built-up stress and tension, creating space for calm, clarity, and renewed energy.",
+  },
+  {
+    title: "Reflect and integrate",
+    text: "We finish by reflecting on your experience and giving your body and mind the time to integrate everything you’ve experienced.",
+  },
+];
+---
+
+<section class="bg-water py-section-sm lg:py-section-xl">
+  <div class="page-container flex flex-col items-center gap-section-sm lg:gap-section-md">
+    <h2 class="display-lg max-w-[7em] text-center">Your journey in four simple steps</h2>
+
+    <ol class="w-full">
+      {steps.map((step, index) => (
+        /*
+          DEV NOTE: ONE STEP
+          Phones: line on the left, text next to it. From md: line in the middle, text left or right of it.
+          index starts at 0, so index % 2 === 0 means step 1 and 3 (right side). The others go left.
+          "last:" = only for the last step.
+          pb-5xl looks like a gap between the steps, but it has to be padding: the line is as tall as the
+          step, so with a gap the line would stop and leave a hole.
+        */
+        <li class="relative pb-5xl pl-xl last:pb-0 md:grid md:min-h-[33rem] md:grid-cols-2 md:pl-0 md:last:min-h-0">
+          {index < steps.length - 1 && (
+            <span class="absolute top-0 left-0 h-full w-px bg-soil md:left-1/2 md:-translate-x-1/2" />
+          )}
+          <span class="absolute top-0 left-0 size-8 -translate-x-1/2 rounded-full bg-soil md:left-1/2" />
+
+          <div
+            class:list={[
+              "flex flex-col items-start gap-lg",
+              index % 2 === 0 ? "md:col-start-2 md:pl-3xl lg:w-9/12 lg:pl-section-sm" : "md:pr-3xl lg:ml-auto lg:w-9/12",
+            ]}
+          >
+            <span class="body-2xs rounded-full bg-breath px-xs py-3xs">0{index + 1}</span>
+            <h3 class="display-sm">{step.title}</h3>
+            <p class="body-sm">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <Button href="/process/" color="breath">Discover the full process</Button>
+  </div>
+</section>

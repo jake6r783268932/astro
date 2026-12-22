@@ -1,0 +1,76 @@
+---
+// DEV NOTE: THE HERO (the first thing you see on the homepage). Static: all text is typed in here.
+import { Image } from "astro:assets";
+import Button from "./Button.astro";
+import heroImage from "../assets/images/hero.png";
+import portrait from "../assets/images/lynda-portrait.png";
+---
+
+<!--
+  DEV NOTE: THE SECTION
+  min-h-svh = at least as tall as the screen, but it can grow if the text needs more room
+  relative  = lets us place the photo and the contact card inside it with "absolute"
+  isolate + -z-10 = keeps the photo behind the text
+-->
+<section class="relative isolate flex min-h-svh flex-col justify-center gap-5xl bg-breath pt-section-xl pb-2xl text-breath lg:py-section-lg">
+  <Image
+    src={heroImage}
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+  />
+
+  <!-- DEV NOTE: Two gaps: a big one below the heading, a smaller one between the text and the buttons -->
+  <div class="page-container flex flex-col gap-3xl lg:gap-5xl">
+    <!-- DEV NOTE: This is the only <h1> on the page. Sections use <h2>, cards use <h3>. -->
+    <h1 class="display-xl max-w-[7.5em]">Find calm through the power of your breath</h1>
+
+    <div class="flex flex-col gap-2xl">
+      <p class="body-md md:w-2/3 lg:w-5/12">
+        When stress or emotions overwhelm, your breath can guide you back to calm and clarity. Conscious Connected
+        Breathing helps release tension, reconnect with yourself, and move forward with awareness.
+      </p>
+
+      <div class="flex flex-wrap gap-2xs">
+        <Button href="/contact/">Book a free intake</Button>
+        <Button href="/process/" color="breath">How breathwork works</Button>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    DEV NOTE: THE CONTACT CARD (bottom right)
+    It has two sides on top of each other. "group" on the card lets the children react when
+    you hover the card: side 1 fades out, side 2 (phone and email) fades in.
+    focus-within does the same for people who use the Tab key.
+    [grid-area:1/1] puts both sides in the same grid cell, so they overlap.
+  -->
+  <div class="page-container lg:absolute lg:right-2xl lg:bottom-2xl lg:mx-0 lg:w-auto lg:px-0">
+    <div class="group flex w-fit items-stretch gap-sm sm:gap-md rounded-12 bg-breath p-sm text-soil">
+      <Image src={portrait} alt="Lynda Jayne" width={264} class="aspect-[88/120] h-120 w-auto rounded-8 object-cover" />
+
+      <div class="grid sm:pr-lg">
+        <div class="flex flex-col gap-rg py-sm transition-opacity [grid-area:1/1] group-focus-within:opacity-0 group-hover:opacity-0">
+          <div class="flex flex-col gap-xs">
+            <p class="display-3xs tracking-[-0.06em] opacity-80">Lynda Jayne</p>
+            <p class="body-sm font-medium opacity-80">Breathing coach</p>
+          </div>
+          <p class="body-2xs flex items-center gap-2xs font-semibold text-earth uppercase">
+            <span class="size-4 rounded-full bg-earth"></span>
+            CRKBO certified
+          </p>
+        </div>
+
+        <div class="body-sm flex flex-col gap-xs py-sm font-medium opacity-0 transition-opacity [grid-area:1/1] group-focus-within:opacity-100 group-hover:opacity-100">
+          <a href="tel:+31611225246" class="flex items-center gap-xs">
+            <span class="size-6 rounded-full bg-ember"></span>
+            06 11 22 52 46
+          </a>
+          <a href="mailto:lyndajayne@live.com">lyndajayne@live.com</a>
+          <a href="/contact/">Book a free call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

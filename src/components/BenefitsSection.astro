@@ -16,38 +16,29 @@ interface Props {
 const { title, cards } = Astro.props;
 ---
 
-<!--
-  DEV NOTE: THE SECTION
-  bg-sky         = light blue background
-  px-6 md:px-16  = 24px left/right on phones, 64px from medium screens up
-  py-16 md:py-29 = 64px top/bottom on phones, 116px from medium up (Figma: 117)
--->
-<section class="bg-sky px-6 py-16 md:px-16 md:py-29">
+<section class="bg-water pt-5xl pb-section-sm lg:pb-section-lg">
+  <div class="page-container flex flex-col gap-5xl">
+    <!-- DEV NOTE: max-w-[5.5em] = 5.5 times the font size. So the width shrinks together with the text,
+         and the heading breaks into the same lines on every screen size. -->
+    <h2 class="display-md mx-auto max-w-[5.5em] text-center">{title}</h2>
 
-  <!--
-    DEV NOTE: THE HEADING
-    text-center + mx-auto = centred text in a centred box
-    max-w-[422px] = same width as the text box in Figma, so it breaks into 2 lines
-    display-md on phones (40px), display-lg from medium screens up (80px)
-  -->
-  <h2 class="display-md mx-auto max-w-[422px] text-center text-soil md:display-lg">{title}</h2>
-
-  <div class="mt-16 flex flex-col md:flex-row md:gap-5">
-    {cards.map((card, index) => (
-      <div
-        class:list={[
-          "flex flex-1 flex-col items-center gap-10 px-10 py-12 text-center",
-          { "border-t border-soil/20 md:border-t-0 md:border-l": index > 0 },
-        ]}
-      >
-        <!-- DEV NOTE: iconUrl = the icon's web address from Sanity. A URL has no size info,
-             so we set the height (32px, like Figma) and the browser works out the width. -->
-        <img src={card.iconUrl} height="32" alt="" />
-        <div class="flex flex-col gap-6 text-soil">
-          <h3 class="display-md text-[3rem]">{card.title}</h3>
-          <p class="body-rg font-medium">{card.text}</p>
+    <div class="flex flex-col md:flex-row md:gap-gutter">
+      {cards.map((card, index) => (
+        <div
+          class:list={[
+            "flex flex-1 flex-col items-center gap-2xl px-md py-3xl text-center lg:px-2xl",
+            { "border-t border-soil/20 md:border-t-0 md:border-l": index > 0 },
+          ]}
+        >
+          <!-- DEV NOTE: iconUrl = the icon's web address from Sanity.
+               h-32 = 32px tall, w-auto = the browser works out the width. -->
+          <img src={card.iconUrl} class="h-32 w-auto" alt="" />
+          <div class="flex flex-col gap-lg">
+            <h3 class="display-xs">{card.title}</h3>
+            <p class="body-md">{card.text}</p>
+          </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </section>

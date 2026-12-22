@@ -2,141 +2,293 @@
 
 /*
   DEV NOTE: HOW THIS FILE WORKS
-  This file is your design system. Think of it as your Figma variables + text styles.
-  Everything inside @theme becomes a Tailwind class you can use in your HTML.
-
-  The first word decides what kind of class you get:
+  This file is your design system: your Figma variables + text styles.
+  Everything inside @theme becomes a Tailwind class. The first word decides which kind:
     --color-soil       ->  text-soil, bg-soil, border-soil
-    --font-display     ->  font-display
-    --text-display-xl  ->  text-display-xl
+    --spacing-md       ->  gap-md, p-md, mt-md
+    --radius-20        ->  rounded-20
 
-  Values come from Figma (frame "What to expect from your first session").
-  Figma px are written as rem here: 1rem = 16px. So 104px = 6.5rem, 18px = 1.125rem.
+  THE 62.5% TRICK
+  Browsers start at 16px. 62.5% of 16 = 10, so on this site 1rem = 10px.
+  Figma px to rem = divide by 10:  104px = 10.4rem,  18px = 1.8rem.
+  We use 62.5% and not "10px", because then the site still grows for people
+  who set a bigger text size in their browser.
 */
 
+/*
+  DEV NOTE: THE GRID (same names as in Figma: grid/margin, grid/columns, grid/gutter)
+  Change a value here and the whole site follows.
+*/
+:root {
+  --grid-columns: 12;
+  --grid-gutter: 2rem;   /* 20px, the space between columns */
+  --grid-margin: 2.4rem; /* 24px on phones, the space left and right of the page */
+
+  @media (width >= 48rem) {
+    --grid-margin: 6.4rem; /* 64px from 768px wide, like in Figma */
+  }
+}
+
 @theme {
-  /* ---------- COLOURS ---------- */
-  /* From Figma variable "color/soil". Use it like: text-soil or bg-soil */
-  --color-soil: #23200e;
-  /* From Figma "color/ember" (the orange button). Use it like: bg-ember */
-  --color-ember: #fb7129;
-  /* From Figma "color/white". Use it like: bg-white */
+  /* ---------- COLOURS (same names as in Figma) ---------- */
+  --color-soil: #23200e;   /* dark brown text */
+  --color-ember: #fb7129;  /* orange buttons */
+  --color-breath: #f4eedb; /* cream background */
+  --color-water: #96c3da;  /* light blue background */
+  --color-earth: #354122;  /* dark green, small labels */
   --color-white: #ffffff;
-  /* From Figma "color/breath" (the cream cards). Use it like: bg-breath */
-  --color-breath: #f4eedb;
-  /* The light blue section background. NOTE: in Figma this is NOT a variable yet (just #96c3da).
-     We gave it a name here anyway, so we don't type the hex code everywhere. Use it like: bg-sky */
-  --color-sky: #96c3da;
+
+  /* ---------- SPACING ---------- */
+  /*
+    One scale for gap, padding and margin. Which one do you use?
+      gap      = space BETWEEN items next to or below each other. Put it on the parent.
+                 (Figma: "gap" in auto layout)
+      padding  = space INSIDE an element, between its edge and its content.
+                 (Figma: "padding" in auto layout)
+      margin   = only for a small correction on one element, when gap and padding can't do it.
+    Example:  <div class="flex flex-col gap-md p-lg">
+  */
+  --spacing: initial;
+  --spacing-*: initial;
+  --spacing-3xs: 0.4rem;  /*  4px */
+  --spacing-2xs: 0.6rem;  /*  6px */
+  --spacing-xs: 0.8rem;   /*  8px */
+  --spacing-sm: 1.2rem;   /* 12px */
+  --spacing-rg: 1.6rem;   /* 16px */
+  --spacing-md: 2rem;     /* 20px */
+  --spacing-lg: 2.4rem;   /* 24px */
+  --spacing-xl: 3.2rem;   /* 32px */
+  --spacing-2xl: 4rem;    /* 40px */
+  --spacing-3xl: 4.8rem;  /* 48px */
+  --spacing-4xl: 5.6rem;  /* 56px */
+  --spacing-5xl: 6.4rem;  /* 64px */
+
+  /* The big steps, for the layout of a section: py-section-lg, gap-section-md */
+  --spacing-section-sm: 8rem;   /*  80px */
+  --spacing-section-md: 12rem;  /* 120px */
+  --spacing-section-lg: 16rem;  /* 160px */
+  --spacing-section-xl: 20rem;  /* 200px */
+
+  /* ---------- SIZES ---------- */
+  /*
+    Numbers are for sizes only: h-48, w-12, size-8. The number = the px value.
+    (Tailwind has one list for spacing and sizes, so p-24 also works. Use p-lg for that.)
+    Need another size? Add a line.
+  */
+  --spacing-0: 0rem;
+  --spacing-4: 0.4rem;
+  --spacing-6: 0.6rem;
+  --spacing-8: 0.8rem;
+  --spacing-12: 1.2rem;
+  --spacing-24: 2.4rem;
+  --spacing-32: 3.2rem;
+  --spacing-48: 4.8rem;
+  --spacing-64: 6.4rem;
+  --spacing-120: 12rem;
+  --spacing-160: 16rem;
+
+  /* ---------- ROUNDED CORNERS ---------- */
+  --radius-*: initial;
+  --radius-8: 0.8rem;
+  --radius-12: 1.2rem;
+  --radius-16: 1.6rem;
+  --radius-20: 2rem;
+
+  /* ---------- PAGE WIDTH ---------- */
+  /* The content grows with the screen and stops at 1600px, so it doesn't stretch on huge monitors. */
+  --container-*: initial;
+  --container-page: 160rem;
 
   /* ---------- TEXT SIZES ---------- */
-  /* display-xl: the big italic heading. 104px, line height 70%, letter spacing -6% */
-  --text-display-xl: 6.5rem;
-  --text-display-xl--line-height: 0.7;
-  --text-display-xl--letter-spacing: -0.06em;
-  --text-display-xl--font-weight: 400;
+  /*
+    Display sizes are fluid: clamp(smallest, grows with the screen, biggest).
+    Phones get the first number, 1440px screens get the last one (the Figma size).
+    So you don't need two classes like "display-sm md:display-lg".
+  */
+  --text-*: initial;
+  --text-display-xl: clamp(6.4rem, 3.72rem + 7.14vw, 14rem);     /* 64 -> 140 */
+  --text-display-lg: clamp(5.6rem, 3.91rem + 4.51vw, 10.4rem);   /* 56 -> 104 */
+  --text-display-md: clamp(4.8rem, 3.67rem + 3.01vw, 8rem);      /* 48 -> 80 */
+  --text-display-sm: clamp(4rem, 3.44rem + 1.5vw, 5.6rem);       /* 40 -> 56 */
+  --text-display-xs: clamp(3.6rem, 3.18rem + 1.13vw, 4.8rem);    /* 36 -> 48 */
+  --text-display-2xs: clamp(3.2rem, 2.92rem + 0.75vw, 4rem);     /* 32 -> 40 */
+  --text-display-3xs: 3.2rem;                                    /* 32 */
 
-  /* display-lg: section heading. 80px, line height 75%, letter spacing -4% */
-  --text-display-lg: 5rem;
-  --text-display-lg--line-height: 0.75;
-  --text-display-lg--letter-spacing: -0.04em;
-  --text-display-lg--font-weight: 400;
+  --text-body-lg: clamp(2.2rem, 1.85rem + 0.94vw, 3.2rem);       /* 22 -> 32 */
+  --text-body-md: 1.8rem;
+  --text-body-sm: 1.6rem;
+  --text-body-xs: 1.4rem;
+  --text-body-2xs: 1.2rem;
+}
 
-  /* display-md: card titles. 40px, line height 70%, letter spacing -4% */
-  --text-display-md: 2.5rem;
-  --text-display-md--line-height: 0.7;
-  --text-display-md--letter-spacing: -0.04em;
-  --text-display-md--font-weight: 400;
-
-  /* body-md: intro text next to a heading. 16px, line height 150%, letter spacing -1%, Medium (500) */
-  --text-body-md: 1rem;
-  --text-body-md--line-height: 1.5;
-  --text-body-md--letter-spacing: -0.01em;
-  --text-body-md--font-weight: 500;
-
-  /* body-rg: normal paragraph text. 18px, line height 150%, letter spacing -1% */
-  --text-body-rg: 1.125rem;
-  --text-body-rg--line-height: 1.5;
-  --text-body-rg--letter-spacing: -0.01em;
-  --text-body-rg--font-weight: 400;
-
-  /* body-sm: smaller text, used in the header menu and button. 16px, line height 140%, letter spacing -2% */
-  --text-body-sm: 1rem;
-  --text-body-sm--line-height: 1.4;
-  --text-body-sm--letter-spacing: -0.02em;
-  --text-body-sm--font-weight: 400;
+/*
+  DEV NOTE: GRID CLASSES
+  This turns the grid variables from the top of this file into classes: px-margin, gap-gutter, gap-x-gutter.
+  It has to stay below the big @theme block, because "--spacing-*: initial" there clears everything above it.
+*/
+@theme inline {
+  --spacing-margin: var(--grid-margin);
+  --spacing-gutter: var(--grid-gutter);
 }
 
 /*
   DEV NOTE: FONTS
   The fonts are downloaded by Astro (see astro.config.mjs).
-  Here we give them simple names for Tailwind: font-display and font-body.
-  We use "@theme inline" (not plain @theme) because these point to another variable
-  (the one Astro made). That's what Tailwind and Astro's docs tell you to do.
+  "@theme inline" is needed because these point to another variable (the one Astro made).
 */
 @theme inline {
   --font-display: var(--font-cormorant), serif;
   --font-body: var(--font-manrope), sans-serif;
 }
 
+/* DEV NOTE: Starting values for every page. The body goes back to 16px, because 1rem is only 10px now. */
+@layer base {
+  html {
+    font-size: 62.5%;
+  }
+  body {
+    background-color: var(--color-breath);
+    color: var(--color-soil);
+    font-family: var(--font-body);
+    font-size: var(--text-body-sm);
+  }
+}
+
+/*
+  DEV NOTE: PAGE CONTAINER
+  Put this on the div inside every section. It gives the page margin (--grid-margin)
+  and stops the content at --container-page. The section itself stays full width for the background.
+*/
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+/*
+  DEV NOTE: PAGE GRID
+  Your Figma column grid. Phones: everything below each other. From 1024px: the 12 columns.
+  Place things on it with lg:col-span-5 (how wide) and lg:col-start-7 (where it starts).
+  If you change --grid-columns, check those col-span and col-start numbers too.
+*/
+@utility page-grid {
+  display: grid;
+  column-gap: var(--grid-gutter);
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+}
+
 /*
   DEV NOTE: TEXT STYLES (like Figma text styles)
-  One class = font + size + line height + letter spacing, all in one go.
-
-  How to use:
-    <h1 class="display-xl">Big heading</h1>
-    <p class="body-rg">Normal text</p>
-
-  You can add a colour too:  class="display-xl text-soil"
-  Works with screen sizes:   class="text-4xl md:display-xl"
+  One class = font + size + line height + letter spacing.
+    <h2 class="display-md">Heading</h2>
+    <p class="body-md">Text</p>
+  display-* = Cormorant Garamond Italic, body-* and label = Manrope.
 */
 @utility display-xl {
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--text-display-xl);
-  line-height: var(--text-display-xl--line-height);
-  letter-spacing: var(--text-display-xl--letter-spacing);
-  font-weight: var(--text-display-xl--font-weight);
+  font-weight: 400;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
 }
-
 @utility display-lg {
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--text-display-lg);
-  line-height: var(--text-display-lg--line-height);
-  letter-spacing: var(--text-display-lg--letter-spacing);
-  font-weight: var(--text-display-lg--font-weight);
+  font-weight: 400;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
 }
-
 @utility display-md {
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--text-display-md);
-  line-height: var(--text-display-md--line-height);
-  letter-spacing: var(--text-display-md--letter-spacing);
-  font-weight: var(--text-display-md--font-weight);
+  font-weight: 400;
+  line-height: 0.75;
+  letter-spacing: -0.04em;
+}
+@utility display-sm {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-sm);
+  font-weight: 400;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
+}
+@utility display-xs {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-xs);
+  font-weight: 400;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
+}
+@utility display-2xs {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-2xs);
+  font-weight: 400;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
+}
+@utility display-3xs {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-3xs);
+  font-weight: 400;
+  line-height: 0.75;
+  letter-spacing: -0.04em;
 }
 
+/* 32px Medium: the testimonial quote */
+@utility body-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+/* 18px Medium: the normal text in a section */
 @utility body-md {
   font-family: var(--font-body);
   font-size: var(--text-body-md);
-  line-height: var(--text-body-md--line-height);
-  letter-spacing: var(--text-body-md--letter-spacing);
-  font-weight: var(--text-body-md--font-weight);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
 }
-
-@utility body-rg {
-  font-family: var(--font-body);
-  font-size: var(--text-body-rg);
-  line-height: var(--text-body-rg--line-height);
-  letter-spacing: var(--text-body-rg--letter-spacing);
-  font-weight: var(--text-body-rg--font-weight);
-}
-
-/* body-sm: add "font-semibold" to make it bold-ish, like the header button */
+/* 16px Regular: smaller text, like in cards */
 @utility body-sm {
   font-family: var(--font-body);
   font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  letter-spacing: var(--text-body-sm--letter-spacing);
-  font-weight: var(--text-body-sm--font-weight);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+/* 14px Regular: footer details */
+@utility body-xs {
+  font-family: var(--font-body);
+  font-size: var(--text-body-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+/* 12px Medium: step numbers, tiny labels */
+@utility body-2xs {
+  font-family: var(--font-body);
+  font-size: var(--text-body-2xs);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+/* 16px SemiBold: buttons. Add "font-normal" for the menu links. */
+@utility label {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }

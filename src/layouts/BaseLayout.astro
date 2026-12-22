@@ -2,9 +2,19 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import 'lenis/dist/lenis.css'; // the small stylesheet that Lenis needs
 import { Font } from "astro:assets";
-const { pageTitle } = Astro.props;
+
+// DEV NOTE: hasHero = this page starts with its own big hero that contains the <h1>.
+// Then the header sits on top of the hero, and the layout doesn't add a title itself.
+interface Props {
+  pageTitle: string;
+  hasHero?: boolean;
+}
+
+const { pageTitle, hasHero = false } = Astro.props;
 ---
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -17,9 +27,27 @@ const { pageTitle } = Astro.props;
     <Font cssVariable="--font-manrope" />
   </head>
   <body>
-    <Header />
-    <h1 class="display-xl mt-8">{pageTitle}</h1>
-    <slot />
+    <Header overlay={hasHero} />
+    <main>
+      {!hasHero && <h1 class="page-container display-lg py-5xl">{pageTitle}</h1>}
+      <slot />
+    </main>
     <Footer />
+
+    <!--
+      DEV NOTE: SMOOTH SCROLLING (Lenis)
+      Code between the --- lines runs when the site is built. Code in <script> runs in the visitor's browser.
+      Scrolling happens in the browser, so Lenis has to be in a <script>.
+      It's in BaseLayout, so every page that uses this layout gets it.
+    -->
+    <script>
+      import Lenis from "lenis";
+
+      new Lenis({
+        autoRaf: true, // Lenis updates itself on every frame
+        anchors: true, // links like href="#pricing" also scroll smoothly
+        lerp: 0.1 // how fast it catches up: lower = softer and slower, higher = more direct
+      });
+    </script>
   </body>
 </html>

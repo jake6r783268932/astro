@@ -1,0 +1,23 @@
+---
+// DEV NOTE: THE PRICING SECTION (heading + session cards)
+// It takes props, because the Sessions page uses the same cards.
+import PricingCard, { type Props as Session } from "./PricingCard.astro";
+
+interface Props {
+  title: string;
+  sessions: Session[];
+}
+
+const { title, sessions } = Astro.props;
+---
+
+<section class="bg-breath py-section-sm lg:py-section-lg">
+  <div class="page-container flex flex-col gap-5xl lg:gap-section-md">
+    <h2 class="display-lg mx-auto max-w-[7em] text-center">{title}</h2>
+
+    <div class="grid gap-gutter lg:grid-cols-3">
+      <!-- DEV NOTE: {...session} passes every field as a prop. Short for title={session.title} price={session.price} ... -->
+      {sessions.map((session) => <PricingCard {...session} />)}
+    </div>
+  </div>
+</section>

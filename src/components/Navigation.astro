@@ -1,7 +1,19 @@
 ---
+// DEV NOTE: The menu items from Figma. To add or change a page, edit this list.
+// Only /about/ and /blog/ exist right now. The others give a 404 until you make those pages.
+const links = [
+  { text: "Sessions", href: "/sessions/" },
+  { text: "Programmes", href: "/programmes/" },
+  { text: "About me", href: "/about/" },
+  { text: "Journal", href: "/blog/" },
+  { text: "Contact", href: "/contact/" },
+];
 ---
-<nav class="flex gap-4">
-    <a href="/">Home</a>
-    <a href="/about/">About</a>
-    <a href="/blog/">Blog</a>
+
+<nav aria-label="Main menu" class="order-last w-full lg:order-none lg:w-auto">
+  <ul class="flex flex-wrap justify-center gap-x-rg gap-y-xs sm:gap-x-lg">
+    {links.map((link) => (
+      <li><a href={link.href} class="label font-normal hover:opacity-70">{link.text}</a></li>
+    ))}
+  </ul>
 </nav>

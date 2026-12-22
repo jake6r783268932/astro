@@ -8,79 +8,45 @@
 // Use it for photos. Small icons (SVG) can stay as a normal <img>.
 // Docs: https://docs.astro.build/en/guides/images/
 import { Image } from "astro:assets";
+import Button from "./Button.astro";
 import breathworkPhoto from "../assets/images/breathwork.png";
 ---
 
-<!--
-  DEV NOTE: THE SECTION
-  bg-sky         = light blue background
-  px-6 md:px-16  = 24px left/right on phones, 64px from medium screens up (Figma: 64)
-  py-16 md:py-29 = 64px top/bottom on phones, 116px from medium up (Figma: 117)
--->
-<section class="bg-sky px-6 py-16 md:px-16 md:py-29">
-
-  <!--
-    DEV NOTE: TWO COLUMNS
-    Phones: stacked (flex-col). Large screens (lg:): side by side (lg:flex-row).
-    lg:justify-between = photo far left, text far right (like "space between" in Figma auto layout)
-    gap-12 = 48px space between photo and text when stacked
-  -->
-  <div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
-
+<section class="bg-water py-5xl lg:pt-section-sm">
+  <!-- DEV NOTE: Photo = 5 of the 12 columns, text = 6 columns starting at column 7. Stacked on phones. -->
+  <div class="page-container page-grid gap-y-3xl">
     <!--
       DEV NOTE: THE PHOTO
-      aspect-[535/637] = keeps the same shape as in Figma (535 wide, 637 tall), at any width
-      object-cover     = fills the box and crops the photo (like "Fill" in Figma's image settings)
-      rounded-[20px]   = rounded corners, lg:w-[535px] = Figma width on large screens
-      alt=""           = the photo is decorative, so screen readers skip it. Write a real
-                         description here if the photo adds meaning.
+      aspect-[535/637] = keeps the shape from Figma at any width
+      object-cover     = fills the box and crops the photo (like "Fill" in Figma)
+      alt=""           = decorative, so screen readers skip it. Write a description if the photo adds meaning.
+      sizes            = tells the browser how wide the photo is shown, so it picks the right file
     -->
     <Image
       src={breathworkPhoto}
       alt=""
-      widths={[535, 1070]}
-      sizes="(min-width: 64rem) 535px, 100vw"
-      class="aspect-[535/637] w-full rounded-[20px] object-cover lg:w-[535px] lg:shrink-0"
+      widths={[535, 800, 1200]}
+      sizes="(min-width: 64rem) 40vw, 100vw"
+      class="aspect-[535/637] w-full rounded-20 object-cover lg:col-span-5"
     />
 
-    <!--
-      DEV NOTE: THE TEXT COLUMN
-      lg:py-12  = 48px space above and below (Figma: 48)
-      gap-14    = 56px between the text block and the button (Figma: 56)
-      items-start = the button keeps its own width instead of stretching
-    -->
-    <div class="flex flex-col items-start gap-14 lg:w-[646px] lg:py-12">
-      <div class="flex flex-col gap-14">
-        <!--
-          DEV NOTE: display-lg on phones (80px), display-xl from medium screens up (104px).
-          tracking-[-0.04em] = letter spacing -4%, what Figma uses here (display-xl is -6%).
-        -->
-        <h2 class="display-lg max-w-[610px] text-soil md:display-xl md:tracking-[-0.04em]">How breathwork can help you</h2>
+    <div class="flex flex-col items-start gap-4xl lg:col-span-6 lg:col-start-7 lg:py-3xl">
+      <h2 class="display-lg">How breathwork can help you</h2>
 
-        <!-- DEV NOTE: body-rg = Manrope 18px. font-medium makes it Medium (500), like in Figma. -->
-        <div class="body-rg flex max-w-[535px] flex-col gap-[1.5em] font-medium text-soil">
-          <p>
-            Conscious Connected Breathing is a guided breathing technique that helps you deepen your awareness,
-            regulate your nervous system, and create space for emotional release.
-          </p>
-          <p>
-            During a session, you are guided through a connected breathing rhythm designed to help you reconnect
-            with your body and inner experience.
-          </p>
-        </div>
+      <!-- gap-[1.5em] = one empty line between the paragraphs -->
+      <div class="body-md flex flex-col gap-[1.5em] lg:w-5/6">
+        <p>
+          Conscious Connected Breathing is a guided breathing technique that helps you deepen your awareness,
+          regulate your nervous system, and create space for emotional release.
+        </p>
+        <p>
+          During a session, you are guided through a connected breathing rhythm designed to help you reconnect
+          with your body and inner experience.
+        </p>
       </div>
 
-      <!--
-        DEV NOTE: THE BUTTON. Same shape as "Book a free call" in the Header, but with the
-        breath colour (bg-breath) instead of ember.
-        It links to a page that doesn't exist yet (/process/). Change the href when it does.
-      -->
-      <a
-        href="/process/"
-        class="body-sm inline-flex h-12 items-center justify-center rounded-full bg-breath px-5 font-semibold whitespace-nowrap text-soil hover:opacity-90"
-      >
-        Explore the process
-      </a>
+      <!-- /process/ doesn't exist yet. Change the href when it does. -->
+      <Button href="/process/" color="breath">Explore the process</Button>
     </div>
   </div>
 </section>
