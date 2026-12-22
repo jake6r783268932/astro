@@ -1,0 +1,21 @@
+---
+import BenefitsSection from './BenefitsSection.astro';
+import FeelingsSection from './FeelingsSection.astro'
+
+// left = the name in Sanity, right = the Astro component
+const components: Record<string, any> = {
+  feelingsSection: FeelingsSection,
+  benefitsSection: BenefitsSection
+};
+
+interface Props {
+  sections?: any[] | null;
+}
+
+const { sections } = Astro.props;
+---
+
+{sections?.map((section) => {
+  const Section = components[section._type];
+  return Section && <Section {...section} />;
+})}

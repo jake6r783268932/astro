@@ -1,0 +1,22 @@
+---
+import { sanityClient } from "sanity:client";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Sections from "../components/Sections.astro";
+
+const home = await sanityClient.fetch(`
+  *[_id == "homePage"][0]{
+    title,
+    sections[]{
+      ...,
+      cards[]{
+        ...,
+        "iconUrl": icon.asset->url
+      }
+    }
+  }
+`);
+---
+
+<BaseLayout pageTitle={home.title}>
+  <Sections sections={home.sections} />
+</BaseLayout>
