@@ -29,7 +29,7 @@ const { pageTitle, hasHero = false } = Astro.props;
   <body>
     <Header overlay={hasHero} />
     <main>
-      {!hasHero && <h1 class="page-container display-lg py-5xl">{pageTitle}</h1>}
+      <!-- {!hasHero && <h1 class="page-container display-lg py-5xl">{pageTitle}</h1>} -->
       <slot />
     </main>
     <Footer />

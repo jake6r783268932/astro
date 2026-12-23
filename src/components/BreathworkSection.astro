@@ -10,6 +10,14 @@
 import { Image } from "astro:assets";
 import Button from "./Button.astro";
 import breathworkPhoto from "../assets/images/breathwork.png";
+
+interface Props {
+  title: string;
+  text?: string;
+  button?: { text: string, href: string }
+}
+
+const { title, text, button } = Astro.props;
 ---
 
 <section class="bg-water py-5xl lg:pt-section-sm">
@@ -31,22 +39,9 @@ import breathworkPhoto from "../assets/images/breathwork.png";
     />
 
     <div class="flex flex-col items-start gap-4xl lg:col-span-6 lg:col-start-7 lg:py-3xl">
-      <h2 class="display-lg">How breathwork can help you</h2>
-
-      <!-- gap-[1.5em] = one empty line between the paragraphs -->
-      <div class="body-md flex flex-col gap-[1.5em] lg:w-5/6">
-        <p>
-          Conscious Connected Breathing is a guided breathing technique that helps you deepen your awareness,
-          regulate your nervous system, and create space for emotional release.
-        </p>
-        <p>
-          During a session, you are guided through a connected breathing rhythm designed to help you reconnect
-          with your body and inner experience.
-        </p>
-      </div>
-
-      <!-- /process/ doesn't exist yet. Change the href when it does. -->
-      <Button href="/process/" color="breath">Explore the process</Button>
+      <h2 class="display-lg">{title}</h2>
+      <p class="whitespace-pre-line body-md lg:w-5/6">{text}</p>
+      {button && <Button href={button.href} color="breath">{button.text}</Button>}
     </div>
   </div>
 </section>
