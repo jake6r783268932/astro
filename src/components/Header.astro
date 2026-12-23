@@ -18,8 +18,8 @@ const { overlay = false } = Astro.props;
 -->
 <header
   class:list={[
-    "z-10 flex flex-wrap items-center justify-between gap-rg px-rg py-sm",
-    overlay ? "absolute inset-x-0 top-0 text-white" : "relative bg-white text-soil",
+    "fixed left-0 top-0 right-0 z-10 flex flex-wrap items-center justify-between gap-rg px-rg py-sm",
+    overlay ? "absolute inset-x-0 top-0 text-white" : "bg-white text-soil",
   ]}
 >
   <!-- DEV NOTE: The logo is text in our display font, so it takes the header's text colour by itself -->
