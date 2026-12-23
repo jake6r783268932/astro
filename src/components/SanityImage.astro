@@ -1,0 +1,37 @@
+---
+// DEV NOTE: ONE IMAGE COMPONENT FOR ALL PHOTOS FROM SANITY
+// Sanity resizes photos for you: you ask for a width in the web address and get a file of that size.
+// The builder makes those addresses, and also applies the crop you chose in the Studio.
+import { createImageUrlBuilder } from "@sanity/image-url";
+import { sanityClient } from "sanity:client";
+
+interface Props {
+  image: any; // a "photo" field from Sanity
+  sizes?: string; // how wide the photo is shown, so the browser picks the right file
+  class?: string;
+  loading?: "lazy" | "eager";
+}
+
+const { image, sizes = "100vw", class: className, loading = "lazy" } = Astro.props;
+
+const builder = createImageUrlBuilder(sanityClient);
+const url = (width: number) => builder.image(image).width(width).fit("max").auto("format").url();
+
+// The focus point from the Studio (0 to 1), turned into a percentage of the cropped photo
+const crop = image?.crop ?? { left: 0, right: 0, top: 0, bottom: 0 };
+const focus = image?.hotspot ?? { x: 0.5, y: 0.5 };
+const x = ((focus.x - crop.left) / (1 - crop.left - crop.right)) * 100;
+const y = ((focus.y - crop.top) / (1 - crop.top - crop.bottom)) * 100;
+---
+
+{image?.asset && (
+  <img
+    src={url(800)}
+    srcset={[400, 800, 1200, 1600, 2400].map((width) => `${url(width)} ${width}w`).join(", ")}
+    sizes={sizes}
+    alt={image.alt ?? ""}
+    loading={loading}
+    class={className}
+    style={`object-position: ${x}% ${y}%`}
+  />
+)}

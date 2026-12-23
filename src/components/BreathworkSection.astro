@@ -1,42 +1,26 @@
 ---
-// DEV NOTE: THE "HOW BREATHWORK CAN HELP YOU" SECTION (photo left, text + button right)
-// Everything is typed in directly (static). Later you can turn the text, photo and
-// button into props, so you can reuse this section with different content.
-
-// DEV NOTE: <Image /> is Astro's own image tag. Unlike a normal <img>, it
-// automatically makes the photo smaller and faster to load (it converts it to .webp).
-// Use it for photos. Small icons (SVG) can stay as a normal <img>.
-// Docs: https://docs.astro.build/en/guides/images/
-import { Image } from "astro:assets";
 import Button from "./Button.astro";
-import breathworkPhoto from "../assets/images/breathwork.png";
+import SanityImage from "./SanityImage.astro";
 
 interface Props {
   title: string;
   text?: string;
   button?: { text: string, href: string }
+  image?: any;
 }
 
-const { title, text, button } = Astro.props;
+const { title, text, button, image } = Astro.props;
 ---
 
 <section class="bg-water py-5xl lg:pt-section-sm">
   <!-- DEV NOTE: Photo = 5 of the 12 columns, text = 6 columns starting at column 7. Stacked on phones. -->
   <div class="page-container page-grid gap-y-3xl">
-    <!--
-      DEV NOTE: THE PHOTO
-      aspect-[535/637] = keeps the shape from Figma at any width
-      object-cover     = fills the box and crops the photo (like "Fill" in Figma)
-      alt=""           = decorative, so screen readers skip it. Write a description if the photo adds meaning.
-      sizes            = tells the browser how wide the photo is shown, so it picks the right file
-    -->
-    <Image
-      src={breathworkPhoto}
-      alt=""
-      widths={[535, 800, 1200]}
-      sizes="(min-width: 64rem) 40vw, 100vw"
-      class="aspect-[535/637] w-full rounded-20 object-cover lg:col-span-5"
-    />
+
+    <SanityImage
+  image={image}
+  sizes="(min-width: 64rem) 40vw, 100vw"
+  class="aspect-[535/637] w-full rounded-20 object-cover lg:col-span-5"
+/>
 
     <div class="flex flex-col items-start gap-4xl lg:col-span-6 lg:col-start-7 lg:py-3xl">
       <h2 class="display-lg">{title}</h2>
