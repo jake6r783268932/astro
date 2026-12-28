@@ -79,8 +79,10 @@ const { title, desc, buttonPrimary, buttonSecondary, image } = Astro.props;
         </div>
 
         <div class="body-sm flex flex-col gap-xs py-gap-sm font-medium opacity-0 transition-opacity [grid-area:1/1] group-focus-within:opacity-100 group-hover:opacity-100">
-          <a href=`tel:${settings.phone.replaceAll(" ", "")}` class="flex items-center gap-xs">
-          <span class="size-gap-2xs rounded-full bg-ember"></span></a>
+          <a href={`tel:${settings.phone?.replaceAll(" ", "")}`} class="flex items-center gap-xs">
+            <span class="size-gap-2xs rounded-full bg-ember"></span>
+            {settings.phone}
+          </a>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
           <a href="/contact/">Book a free call</a>
         </div>
