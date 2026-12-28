@@ -17,7 +17,7 @@ interface Props {
 const { title, desc, buttonPrimary, buttonSecondary, image } = Astro.props;
 ---
 
-<section class="relative isolate flex min-h-svh flex-col justify-center gap-5xl bg-breath pt-section-xl pb-2xl text-breath lg:py-section-lg">
+<section class="relative isolate flex min-h-svh flex-col justify-center gap-5xl bg-breath pt-xl pb-gap-2xl text-breath lg:py-lg">
   <SanityImage
     {image}
     loading="eager"
@@ -54,18 +54,18 @@ const { title, desc, buttonPrimary, buttonSecondary, image } = Astro.props;
     focus-within does the same for people who use the Tab key.
     [grid-area:1/1] puts both sides in the same grid cell, so they overlap.
   -->
-  <div class="page-container lg:absolute lg:right-2xl lg:bottom-2xl lg:mx-0 lg:w-auto lg:px-0">
+  <div class="page-container lg:absolute lg:right-gap-2xl lg:bottom-gap-2xl lg:mx-0 lg:w-auto lg:px-0">
     
     <!-- card -->
-    <div class="group flex w-fit items-stretch gap-sm sm:gap-md rounded-12 bg-breath p-sm text-soil">
+    <div class="group flex w-fit items-stretch gap-sm sm:gap-md rounded-sm bg-breath p-gap-sm text-soil">
       <SanityImage
       image={settings.portrait}
       sizes="88px"
-      class="aspect-88/120 h-120 w-auto rounded-8 object-cover"
+      class="aspect-88/120 h-md w-auto rounded-xs object-cover"
     />
 
-      <div class="grid sm:pr-lg">
-        <div class="flex flex-col gap-rg py-sm transition-opacity [grid-area:1/1] group-focus-within:opacity-0 group-hover:opacity-0">
+      <div class="grid sm:pr-gap-lg">
+        <div class="flex flex-col gap-rg py-gap-sm transition-opacity [grid-area:1/1] group-focus-within:opacity-0 group-hover:opacity-0">
           <div class="flex flex-col gap-xs">
             <p class="display-3xs tracking-[-0.06em] opacity-80">
               {settings.name}
@@ -73,14 +73,14 @@ const { title, desc, buttonPrimary, buttonSecondary, image } = Astro.props;
             <p class="body-sm font-medium opacity-80">{settings.role}</p>
           </div>
           <p class="body-2xs flex items-center gap-2xs font-semibold text-earth uppercase">
-            <span class="size-4 rounded-full bg-earth"></span>
+            <span class="size-gap-3xs rounded-full bg-earth"></span>
             {settings.certification}
           </p>
         </div>
 
-        <div class="body-sm flex flex-col gap-xs py-sm font-medium opacity-0 transition-opacity [grid-area:1/1] group-focus-within:opacity-100 group-hover:opacity-100">
+        <div class="body-sm flex flex-col gap-xs py-gap-sm font-medium opacity-0 transition-opacity [grid-area:1/1] group-focus-within:opacity-100 group-hover:opacity-100">
           <a href=`tel:${settings.phone.replaceAll(" ", "")}` class="flex items-center gap-xs">
-          <span class="size-6 rounded-full bg-ember"></span></a>
+          <span class="size-gap-2xs rounded-full bg-ember"></span></a>
           <a href={`mailto:${settings.email}`}>{settings.email}</a>
           <a href="/contact/">Book a free call</a>
         </div>

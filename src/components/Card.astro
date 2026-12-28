@@ -15,8 +15,8 @@ interface Props {
 const { title, iconUrl } = Astro.props;
 ---
 
-<article class="flex aspect-[340/453] flex-col items-start justify-between rounded-20 bg-breath p-2xl">
-  <img class="h-32 w-auto" src={iconUrl} alt="" />
+<article class="flex aspect-[340/453] flex-col items-start justify-between rounded-md bg-breath p-gap-2xl">
+  <img class="h-gap-xl w-auto" src={iconUrl} alt="" />
 
   <h3 class="display-2xs text-soil">{title}</h3>
 </article>

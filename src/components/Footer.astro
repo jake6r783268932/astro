@@ -20,8 +20,8 @@ const pages = [
 ---
 
 <!-- DEV NOTE: overflow-hidden cuts off the bottom of the big name, like in Figma -->
-<footer class="flex flex-col gap-3xl overflow-hidden bg-water pt-5xl">
-  <div class="flex flex-col gap-5xl px-lg md:px-2xl lg:gap-section-sm">
+<footer class="flex flex-col gap-3xl overflow-hidden bg-water pt-gap-5xl">
+  <div class="flex flex-col gap-5xl px-gap-lg md:px-gap-2xl lg:gap-spacing-sm">
     <div class="flex flex-col gap-3xl lg:flex-row lg:items-start lg:justify-between">
       <div class="grid gap-x-gutter gap-y-2xl sm:grid-cols-2 lg:w-1/3">
         <nav aria-label="Footer menu" class="flex flex-col gap-lg">
@@ -58,18 +58,18 @@ const pages = [
         </div>
       </div>
 
-      <div class="relative flex w-fit gap-sm rounded-12 bg-breath p-xs pr-sm sm:gap-md sm:pr-2xl">
+      <div class="relative flex w-fit gap-sm rounded-sm bg-breath p-gap-xs pr-gap-sm sm:gap-md sm:pr-gap-2xl">
         <SanityImage
           image={settings.portrait}
           sizes="88px"
-          class="aspect-118/160 h-160 w-auto rounded-8 object-cover"
+          class="aspect-118/160 h-lg w-auto rounded-xs object-cover"
         />
-        <span class="absolute top-rg left-rg rounded-full bg-black/20 px-2xs py-3xs text-[1rem] leading-[1.2] text-white/80 backdrop-blur-[0.25rem]">
+        <span class="absolute top-gap-rg left-gap-rg rounded-full bg-black/20 px-gap-2xs py-gap-3xs body-3xs text-white/80 backdrop-blur-[0.25rem]">
           {settings.certification}
         </span>
 
         <div class="flex flex-col items-start justify-between">
-          <div class="flex flex-col gap-sm pt-xs">
+          <div class="flex flex-col gap-sm pt-gap-xs">
             <p class="display-3xs tracking-[-0.06em] opacity-80">{settings.name}</p>
             <p class="body-xs opacity-80">
               Book a personal intake

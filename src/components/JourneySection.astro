@@ -10,25 +10,25 @@ interface Props{
 const { title, items, button } = Astro.props;
 ---
 
-<section class="bg-water py-section-sm lg:py-section-xl">
-  <div class="page-container flex flex-col items-center gap-section-sm lg:gap-section-md">
+<section class="bg-water py-sm lg:py-xl">
+  <div class="page-container flex flex-col items-center gap-spacing-sm lg:gap-spacing-md">
     <h2 class="display-lg max-w-[7em] text-center lg:w-cols-8/12 lg:max-w-none xl:w-cols-7/12">{title}</h2>
 
     <ol class="w-full">
       {items?.map((item, index) => (
-        <li class="relative pb-5xl pl-xl last:pb-0 md:grid md:min-h-[33rem] md:grid-cols-2 md:pl-0 md:last:min-h-0">
+        <li class="relative pb-gap-5xl pl-gap-xl last:pb-0 md:grid md:min-h-[33rem] md:grid-cols-2 md:pl-0 md:last:min-h-0">
           {index < items.length - 1 && (
             <span class="absolute top-0 left-0 h-full w-px bg-soil md:left-1/2 md:-translate-x-1/2" />
           )}
-          <span class="absolute top-0 left-0 size-8 -translate-x-1/2 rounded-full bg-soil md:left-1/2" />
+          <span class="absolute top-0 left-0 size-gap-xs -translate-x-1/2 rounded-full bg-soil md:left-1/2" />
 
           <div
             class:list={[
               "flex flex-col items-start gap-lg",
-              index % 2 === 0 ? "md:col-start-2 md:ml-3xl lg:ml-section-sm lg:w-cols-4/12" : "md:mr-3xl lg:ml-auto lg:w-cols-4/12",
+              index % 2 === 0 ? "md:col-start-2 md:ml-gap-3xl lg:ml-sm lg:w-cols-4/12" : "md:mr-gap-3xl lg:ml-auto lg:w-cols-4/12",
             ]}
           >
-            <span class="body-2xs rounded-full bg-breath px-xs py-3xs">0{index + 1}</span>
+            <span class="body-2xs rounded-full bg-breath px-gap-xs py-gap-3xs">0{index + 1}</span>
             <h3 class="display-sm">{item.title}</h3>
             <p class="body-sm">{item.desc}</p>
           </div>

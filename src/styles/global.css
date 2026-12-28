@@ -1,24 +1,5 @@
 @import "tailwindcss";
 
-/*
-  DEV NOTE: HOW THIS FILE WORKS
-  This file is your design system: your Figma variables + text styles.
-  Everything inside @theme becomes a Tailwind class. The first word decides which kind:
-    --color-soil       ->  text-soil, bg-soil, border-soil
-    --spacing-md       ->  gap-md, p-md, mt-md
-    --radius-20        ->  rounded-20
-
-  THE 62.5% TRICK
-  Browsers start at 16px. 62.5% of 16 = 10, so on this site 1rem = 10px.
-  Figma px to rem = divide by 10:  104px = 10.4rem,  18px = 1.8rem.
-  We use 62.5% and not "10px", because then the site still grows for people
-  who set a bigger text size in their browser.
-*/
-
-/*
-  DEV NOTE: THE GRID (same names as in Figma: grid/margin, grid/columns, grid/gutter)
-  Change a value here and the whole site follows.
-*/
 :root {
   --grid-columns: 12;
   --grid-gutter: 2rem;
@@ -31,80 +12,43 @@
 
 @theme {
   /* ---------- COLOURS (same names as in Figma) ---------- */
-  --color-soil: #23200e;
-  /* dark brown text */
-  --color-ember: #fb7129;
-  /* orange buttons */
-  --color-breath: #f4eedb;
-  /* cream background */
-  --color-water: #96c3da;
-  /* light blue background */
-  --color-earth: #354122;
-  /* dark green, small labels */
+  --color-soil: #23200e; /* dark brown text */
+  --color-ember: #fb7129; /* orange buttons */
+  --color-breath: #f4eedb; /* cream background */
+  --color-water: #96c3da; /* light blue background */
+  --color-earth: #354122; /* dark green, small labels */
   --color-white: #ffffff;
 
-  /* ---------- SPACING ---------- */
+  /* ---------- GAP (inside components) ---------- */
+  --gap-*: initial;
+  --gap-3xs: 0.4rem; /* 4px */
+  --gap-2xs: 0.6rem; /* 6px */
+  --gap-xs: 0.8rem; /* 8px */
+  --gap-sm: 1.2rem; /* 12px */
+  --gap-rg: 1.6rem; /* 16px */
+  --gap-md: 2rem; /* 20px */
+  --gap-lg: 2.4rem; /* 24px */
+  --gap-xl: 3.2rem; /* 32px */
+  --gap-2xl: 4rem; /* 40px */
+  --gap-3xl: 4.8rem; /* 48px */
+  --gap-4xl: 5.6rem; /* 56px */
+  --gap-5xl: 6.4rem; /* 64px */
+
+  /* ---------- SPACING (layout of a section) ---------- */
   --spacing: initial;
   --spacing-*: initial;
-  --spacing-3xs: 0.4rem;
-  /*  4px */
-  --spacing-2xs: 0.6rem;
-  /*  6px */
-  --spacing-xs: 0.8rem;
-  /*  8px */
-  --spacing-sm: 1.2rem;
-  /* 12px */
-  --spacing-rg: 1.6rem;
-  /* 16px */
-  --spacing-md: 2rem;
-  /* 20px */
-  --spacing-lg: 2.4rem;
-  /* 24px */
-  --spacing-xl: 3.2rem;
-  /* 32px */
-  --spacing-2xl: 4rem;
-  /* 40px */
-  --spacing-3xl: 4.8rem;
-  /* 48px */
-  --spacing-4xl: 5.6rem;
-  /* 56px */
-  --spacing-5xl: 6.4rem;
-  /* 64px */
-
-  /* The big steps, for the layout of a section: py-section-lg, gap-section-md */
-  --spacing-section-sm: 8rem;
-  /*  80px */
-  --spacing-section-md: 12rem;
-  /* 120px */
-  --spacing-section-lg: 16rem;
-  /* 160px */
-  --spacing-section-xl: 20rem;
-  /* 200px */
-
-  /* ---------- SIZES ---------- */
-  /*
-    Numbers are for sizes only: h-48, w-12, size-8. The number = the px value.
-    (Tailwind has one list for spacing and sizes, so p-24 also works. Use p-lg for that.)
-    Need another size? Add a line.
-  */
   --spacing-0: 0rem;
-  --spacing-4: 0.4rem;
-  --spacing-6: 0.6rem;
-  --spacing-8: 0.8rem;
-  --spacing-12: 1.2rem;
-  --spacing-24: 2.4rem;
-  --spacing-32: 3.2rem;
-  --spacing-48: 4.8rem;
-  --spacing-64: 6.4rem;
-  --spacing-120: 12rem;
-  --spacing-160: 16rem;
+  --spacing-sm: 8rem; /* 80px */
+  --spacing-md: 12rem; /* 120px */
+  --spacing-lg: 16rem; /* 160px */
+  --spacing-xl: 20rem; /* 200px */
 
   /* ---------- ROUNDED CORNERS ---------- */
   --radius-*: initial;
-  --radius-8: 0.8rem;
-  --radius-12: 1.2rem;
-  --radius-16: 1.6rem;
-  --radius-20: 2rem;
+  --radius-xs: 0.8rem; /* 8px */
+  --radius-sm: 1.2rem; /* 12px */
+  --radius-rg: 1.6rem; /* 16px */
+  --radius-md: 2rem; /* 20px */
 
   /* ---------- PAGE WIDTH ---------- */
   /* The content grows with the screen and stops at 1600px, so it doesn't stretch on huge monitors. */
@@ -118,50 +62,54 @@
     So you don't need two classes like "display-sm md:display-lg".
   */
   --text-*: initial;
-  --text-display-xl: clamp(6.4rem, 3.72rem + 7.14vw, 14rem);
-  /* 64 -> 140 */
-  --text-display-lg: clamp(5.6rem, 3.91rem + 4.51vw, 10.4rem);
-  /* 56 -> 104 */
-  --text-display-md: clamp(4.8rem, 3.67rem + 3.01vw, 8rem);
-  /* 48 -> 80 */
-  --text-display-sm: clamp(4rem, 3.44rem + 1.5vw, 5.6rem);
-  /* 40 -> 56 */
-  --text-display-xs: clamp(3.6rem, 3.18rem + 1.13vw, 4.8rem);
-  /* 36 -> 48 */
-  --text-display-2xs: clamp(3.2rem, 2.92rem + 0.75vw, 4rem);
-  /* 32 -> 40 */
-  --text-display-3xs: 3.2rem;
-  /* 32 */
+  --text-display-xl: clamp(6.4rem, 3.72rem + 7.14vw, 14rem); /* 64 -> 140 */
+  --text-display-lg: clamp(5.6rem, 3.91rem + 4.51vw, 10.4rem); /* 56 -> 104 */
+  --text-display-md: clamp(4.8rem, 3.67rem + 3.01vw, 8rem); /* 48 -> 80 */
+  --text-display-sm: clamp(4rem, 3.44rem + 1.5vw, 5.6rem); /* 40 -> 56 */
+  --text-display-xs: clamp(3.6rem, 3.18rem + 1.13vw, 4.8rem); /* 36 -> 48 */
+  --text-display-2xs: clamp(3.2rem, 2.92rem + 0.75vw, 4rem); /* 32 -> 40 */
+  --text-display-3xs: 3.2rem; /* 32 */
+  --text-display-4xs: 2.4rem; /* 24 */
 
-  --text-body-lg: clamp(2.2rem, 1.85rem + 0.94vw, 3.2rem);
-  /* 22 -> 32 */
+  --text-body-xl: 4rem;
+  --text-body-lg: clamp(2.2rem, 1.85rem + 0.94vw, 3.2rem); /* 22 -> 32 */
   --text-body-md: 1.8rem;
   --text-body-sm: 1.6rem;
   --text-body-xs: 1.4rem;
   --text-body-2xs: 1.2rem;
+  --text-body-3xs: 1rem;
 }
 
-/*
-  DEV NOTE: GRID CLASSES
-  This turns the grid variables from the top of this file into classes: px-margin, gap-gutter, gap-x-gutter.
-  It has to stay below the big @theme block, because "--spacing-*: initial" there clears everything above it.
-*/
 @theme inline {
   --spacing-margin: var(--grid-margin);
   --spacing-gutter: var(--grid-gutter);
+
+  /* px-gap-md, h-gap-xl: a gap size on something other than gap */
+  --spacing-gap-3xs: var(--gap-3xs);
+  --spacing-gap-2xs: var(--gap-2xs);
+  --spacing-gap-xs: var(--gap-xs);
+  --spacing-gap-sm: var(--gap-sm);
+  --spacing-gap-rg: var(--gap-rg);
+  --spacing-gap-md: var(--gap-md);
+  --spacing-gap-lg: var(--gap-lg);
+  --spacing-gap-xl: var(--gap-xl);
+  --spacing-gap-2xl: var(--gap-2xl);
+  --spacing-gap-3xl: var(--gap-3xl);
+  --spacing-gap-4xl: var(--gap-4xl);
+  --spacing-gap-5xl: var(--gap-5xl);
+
+  /* gap-spacing-md: a section size as a gap */
+  --gap-spacing-sm: var(--spacing-sm);
+  --gap-spacing-md: var(--spacing-md);
+  --gap-spacing-lg: var(--spacing-lg);
+  --gap-spacing-xl: var(--spacing-xl);
 }
 
-/*
-  DEV NOTE: FONTS
-  The fonts are downloaded by Astro (see astro.config.mjs).
-  "@theme inline" is needed because these point to another variable (the one Astro made).
-*/
 @theme inline {
   --font-display: var(--font-cormorant), serif;
   --font-body: var(--font-manrope), sans-serif;
 }
 
-/* DEV NOTE: Starting values for every page. The body goes back to 16px, because 1rem is only 10px now. */
 @layer base {
   html {
     font-size: 62.5%;
@@ -175,11 +123,6 @@
   }
 }
 
-/*
-  DEV NOTE: PAGE CONTAINER
-  Put this on the div inside every section. It gives the page margin (--grid-margin)
-  and stops the content at --container-page. The section itself stays full width for the background.
-*/
 @utility page-container {
   width: 100%;
   max-width: var(--container-page);
@@ -187,12 +130,6 @@
   padding-inline: var(--grid-margin);
 }
 
-/*
-  DEV NOTE: PAGE GRID
-  Your Figma column grid. Phones: everything below each other. From 1024px: the 12 columns.
-  Place things on it with lg:col-span-5 (how wide) and lg:col-start-7 (where it starts).
-  If you change --grid-columns, check those col-span and col-start numbers too.
-*/
 @utility page-grid {
   display: grid;
   column-gap: var(--grid-gutter);
@@ -202,17 +139,6 @@
   }
 }
 
-/*
-  DEV NOTE: COLUMN CLASSES
-  Sizes that follow the page columns, also deep inside other boxes where page-grid can't reach.
-    lg:w-cols-4/12   = as wide as 4 of the 12 columns
-    lg:pl-cols-2/12  = skip 2 columns on the left, so the content starts at column 3
-    w-cols-4/6       = on phones, count in 6 columns, because 12 is too narrow
-  w-cols   = how wide something is. The last gutter is removed: 4 columns have 3 gutters between them.
-  The rest = how far something moves. The last gutter stays, to reach the start of the next column.
-  Don't confuse w-cols-4/12 with Tailwind's own w-4/12: that is a part of the parent, not of the page.
-  --grid-space = the page without its margins, plus one gutter.
-*/
 :root {
   --grid-space: calc(min(100vw, var(--container-page)) - 2 * var(--grid-margin) + var(--grid-gutter));
 }
@@ -241,13 +167,6 @@
   margin-right: calc(var(--grid-space) * --value(integer) / --modifier(integer));
 }
 
-/*
-  DEV NOTE: TEXT STYLES (like Figma text styles)
-  One class = font + size + line height + letter spacing.
-    <h2 class="display-md">Heading</h2>
-    <p class="body-md">Text</p>
-  display-* = Cormorant Garamond Italic, body-* and label = Manrope.
-*/
 @utility display-xl {
   font-family: var(--font-display);
   font-style: italic;
@@ -311,6 +230,25 @@
   letter-spacing: -0.04em;
 }
 
+/* 24px: the name below a testimonial */
+@utility display-4xs {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-4xs);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+
+/* 40px Regular: the price on a pricing card */
+@utility body-xl {
+  font-family: var(--font-body);
+  font-size: var(--text-body-xl);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.06em;
+}
+
 /* 32px Medium: the testimonial quote */
 @utility body-lg {
   font-family: var(--font-body);
@@ -354,6 +292,15 @@
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
+}
+
+/* 10px Regular: the badge on the footer photo */
+@utility body-3xs {
+  font-family: var(--font-body);
+  font-size: var(--text-body-3xs);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
 /* 16px SemiBold: buttons. Add "font-normal" for the menu links. */

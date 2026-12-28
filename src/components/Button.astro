@@ -16,13 +16,13 @@ const { href, color = "ember", size = "md" } = Astro.props;
 <a
   href={href}
   class:list={[
-    "label inline-flex items-center justify-center rounded-full px-md text-center text-soil hover:opacity-90",
+    "label inline-flex items-center justify-center rounded-full px-gap-md text-center text-soil hover:opacity-90",
     {
       "bg-ember": color === "ember",
       "bg-breath": color === "breath",
       "bg-water": color === "water",
-      "min-h-48 py-xs": size === "md",
-      "min-h-64 w-full py-xs": size === "lg",
+      "min-h-gap-3xl py-gap-xs": size === "md",
+      "min-h-gap-5xl w-full py-gap-xs": size === "lg",
     },
   ]}
 >
