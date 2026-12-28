@@ -4,6 +4,10 @@ import { Image } from "astro:assets";
 import Button from "./Button.astro";
 import portrait from "../assets/images/lynda-portrait.png";
 import wordmark from "../assets/wordmark.svg";
+import { getSettings } from "../lib/settings";
+import SanityImage from "./SanityImage.astro";
+
+const settings = await getSettings();
 
 // Only / and /about/ exist right now. The others give a 404 until you make those pages.
 const pages = [
@@ -23,30 +27,55 @@ const pages = [
         <nav aria-label="Footer menu" class="flex flex-col gap-lg">
           <h2 class="display-3xs">Pages</h2>
           <ul class="label flex flex-col gap-xs leading-normal font-medium">
-            {pages.map((page) => <li><a href={page.href} class="hover:opacity-70">{page.text}</a></li>)}
+            {pages.map((page) => (
+              <li>
+                <a href={page.href} class="hover:opacity-70">
+                  {page.text}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <div class="flex flex-col gap-lg">
           <h2 class="display-3xs">Contact me</h2>
           <address class="label flex flex-col gap-xs leading-normal font-medium not-italic">
-            <p>Kaatstraat 20-24,<br />3513BK Utrecht</p>
-            <a href="tel:+31611225246" class="hover:opacity-70">06 11 22 52 46</a>
-            <a href="mailto:lyndajayne@live.com" class="hover:opacity-70">lyndajayne@live.com</a>
+            <p>
+              Kaatstraat 20-24,
+              <br />
+              3513BK Utrecht
+            </p>
+            <a
+              href=`tel:${settings.phone.replaceAll(" ", "")}`
+              class="hover:opacity-70"
+            >
+              {settings.phone}
+            </a>
+            <a href=`mailto:${settings.email}` class="hover:opacity-70">
+              {settings.email}
+            </a>
           </address>
         </div>
       </div>
 
       <div class="relative flex w-fit gap-sm rounded-12 bg-breath p-xs pr-sm sm:gap-md sm:pr-2xl">
-        <Image src={portrait} alt="Lynda Jayne" width={354} class="aspect-[118/160] h-160 w-auto rounded-8 object-cover" />
+        <SanityImage
+          image={settings.portrait}
+          sizes="88px"
+          class="aspect-118/160 h-160 w-auto rounded-8 object-cover"
+        />
         <span class="absolute top-rg left-rg rounded-full bg-black/20 px-2xs py-3xs text-[1rem] leading-[1.2] text-white/80 backdrop-blur-[0.25rem]">
-          CRKBO certified
+          {settings.certification}
         </span>
 
         <div class="flex flex-col items-start justify-between">
           <div class="flex flex-col gap-sm pt-xs">
-            <p class="display-3xs tracking-[-0.06em] opacity-80">Lynda Jayne</p>
-            <p class="body-xs opacity-80">Book a personal intake<br />session today</p>
+            <p class="display-3xs tracking-[-0.06em] opacity-80">{settings.name}</p>
+            <p class="body-xs opacity-80">
+              Book a personal intake
+              <br />
+              session today
+            </p>
           </div>
           <Button href="/contact/">Book a free intake</Button>
         </div>
@@ -56,7 +85,7 @@ const pages = [
     <!-- DEV NOTE: Placeholder links ("#"). Fill in the real Instagram, privacy and cookies pages later. -->
     <div class="body-xs flex flex-wrap justify-between gap-x-lg gap-y-xs font-medium text-soil/60">
       <div class="flex gap-lg">
-        <p>© 2026 Lynda Jayne</p>
+        <p>© {new Date().getFullYear()} {settings.name}</p>
         <a href="#">Instagram</a>
       </div>
       <div class="flex gap-lg">

@@ -22,15 +22,11 @@ const isWater = background === "water";
   <!-- DEV NOTE: Photo = 5 of the 12 columns, text = 6 columns starting at column 7. Stacked on phones. -->
   <div class="page-container page-grid gap-y-3xl">
 
-    <SanityImage
-  image={image}
-  sizes="(min-width: 64rem) 40vw, 100vw"
-  class="aspect-[535/637] w-full rounded-20 object-cover lg:col-span-5"
-/>
+    <SanityImage image={image} sizes="(min-width: 64rem) 40vw, 100vw" class="aspect-[535/637] w-full rounded-20 object-cover lg:col-span-5"/>
 
     <div class="flex flex-col items-start gap-4xl lg:col-span-6 lg:col-start-7 lg:py-3xl">
       <h2 class="display-lg">{title}</h2>
-      <p class="whitespace-pre-line body-md lg:w-5/6">{text}</p>
+      <p class="whitespace-pre-line body-md lg:w-cols-5/12">{text}</p>
       {button && <Button href={button.href} color={isWater ? "breath" : "water"}>{button.text}</Button>}
     </div>
   </div>

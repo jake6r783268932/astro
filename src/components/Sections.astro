@@ -1,13 +1,23 @@
 ---
 import BenefitsSection from './BenefitsSection.astro';
 import BreathworkSection from './BreathworkSection.astro';
+import CtaSection from './CtaSection.astro';
 import FeelingsSection from './FeelingsSection.astro'
+import TestimonialSection from './TestimonialSection.astro';
+import PricingSection from './PricingSection.astro';
+import JourneySection from './JourneySection.astro';
+import HeroSection from './HeroSection.astro';
 
 // left = the name in Sanity, right = the Astro component
 const components: Record<string, any> = {
   feelingsSection: FeelingsSection,
   benefitsSection: BenefitsSection,
   textImageSection: BreathworkSection,
+  ctaSection: CtaSection,
+  testimonialSection: TestimonialSection,
+  pricingSection: PricingSection,
+  journeySection: JourneySection,
+  heroSection: HeroSection,
 };
 
 interface Props {

@@ -18,9 +18,9 @@ const { title, cards } = Astro.props;
 
 <section class="bg-water pt-5xl pb-section-sm lg:pb-section-lg">
   <div class="page-container flex flex-col gap-5xl">
-    <!-- DEV NOTE: max-w-[5.5em] = 5.5 times the font size. So the width shrinks together with the text,
-         and the heading breaks into the same lines on every screen size. -->
-    <h2 class="display-md mx-auto max-w-[5.5em] text-center">{title}</h2>
+    <!-- DEV NOTE: Up to 1024px: max-w-[5.5em] = 5.5 times the font size, so the width shrinks together with the text.
+         From lg: 5 columns of the page grid. lg:max-w-none switches the first rule off again. -->
+    <h2 class="display-md mx-auto max-w-[5.5em] text-center lg:w-cols-5/12 lg:max-w-none">{title}</h2>
 
     <div class="flex flex-col md:flex-row md:gap-gutter">
       {cards.map((card, index) => (
@@ -30,8 +30,6 @@ const { title, cards } = Astro.props;
             { "border-t border-soil/20 md:border-t-0 md:border-l": index > 0 },
           ]}
         >
-          <!-- DEV NOTE: iconUrl = the icon's web address from Sanity.
-               h-32 = 32px tall, w-auto = the browser works out the width. -->
           <img src={card.iconUrl} class="h-32 w-auto" alt="" />
           <div class="flex flex-col gap-lg">
             <h3 class="display-xs">{card.title}</h3>
