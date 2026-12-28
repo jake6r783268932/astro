@@ -1,112 +1,22 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSection from "../components/HeroSection.astro";
-import FeelingsSection from "../components/FeelingsSection.astro";
-import BreathworkSection from "../components/BreathworkSection.astro";
-import BenefitsSection from "../components/BenefitsSection.astro";
-import PricingSection from "../components/PricingSection.astro";
-import JourneySection from "../components/JourneySection.astro";
-import TestimonialSection from "../components/TestimonialSection.astro";
-import CtaSection from "../components/CtaSection.astro";
-import stripIndividual from "../assets/images/strip-individual.png";
-import stripCouple from "../assets/images/strip-couple.png";
-import stripCircle from "../assets/images/strip-circle.png";
-const pageTitle = "Home Page";
-
 import { sanityClient } from "sanity:client";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Sections from "../components/Sections.astro";
 
-// DEV NOTE: Ask Sanity for the Benefits section.
-// GROQ in plain words:
-//   *[_type == "benefitsSection"][0]  = find the Benefits section, take the first one
-//   { title, cards[]{ ... } }         = give me only these fields
-//   "iconUrl": icon.asset->url        = follow the icon to the uploaded file, give me its web address
-const benefits = await sanityClient.fetch(`
-*[_id == "benefitsSection"][0]{
+const home = await sanityClient.fetch(`
+  *[_id == "homePage"][0]{
     title,
-    cards[]{
-      title,
-      text,
-      "iconUrl": icon.asset->url
+    sections[]{
+      ...,
+      cards[]{
+        ...,
+        "iconUrl": icon.asset->url
+      }
     }
   }
 `);
-
-const feelings = await sanityClient.fetch(`*[_type == "feelingsSection"][0]{
-  title,
-  desc,
-  cards[]{
-    title,
-    "iconUrl": icon.asset->url
-  }
-}`);
-
-// DEV NOTE: The pricing cards, typed in by hand for now. The shape is the same as what Sanity
-// will give you later: a list of objects. Then you replace this list with a fetch.
-const sessions = [
-  {
-    title: "Individual 1 on 1 session",
-    price: 130,
-    unit: "90min",
-    intro: "For when you want to go inward, fully.",
-    text: "The most personal session I offer. Space that is entirely yours, with my full attention from start to finish.",
-    included: [
-      "A short intake conversation before we begin",
-      "A breathing journey, guided by me",
-      "Time to rest and land afterward",
-      "No experience needed",
-    ],
-    buttonText: "Book your personal journey",
-    buttonHref: "/contact/",
-    image: stripIndividual,
-  },
-  {
-    title: "Couple session",
-    price: 155,
-    unit: "90min",
-    intro: "Breathing together does something words often can't.",
-    text: "A shared experience for two people, side by side, each in your own process, held in the same space by me.",
-    included: [
-      "Open to partners, friends, or family",
-      "Each person moves through their own journey",
-      "A short conversation with you both before we begin",
-      "No agenda, no talking exercises",
-    ],
-    buttonText: "Book a couple session",
-    buttonHref: "/contact/",
-    image: stripCouple,
-  },
-  {
-    title: "Breathing Circle",
-    price: 50,
-    unit: "per person",
-    intro: "The most accessible way to experience breathwork for the first time.",
-    text: "A guided group session in a small, supported setting. Your own experience, held by the energy of the group and guided by me throughout.",
-    included: [
-      "Hosted regularly in Utrecht",
-      "Open to anyone, no experience needed",
-      "Small group for an intimate, safe atmosphere",
-      "A natural starting point if you're curious but unsure",
-    ],
-    buttonText: "View upcoming circles",
-    buttonHref: "/sessions/",
-    image: stripCircle,
-  },
-];
 ---
 
-<BaseLayout pageTitle={pageTitle} hasHero>
-	<HeroSection />
-	<FeelingsSection title={feelings.title} desc={feelings.desc} cards={feelings.cards} />
-	<BreathworkSection />
-	<BenefitsSection title={benefits.title} cards={benefits.cards} />
-	<PricingSection title="Find the support that fits your journey" sessions={sessions} />
-	<JourneySection />
-	<!-- YOUR TURN: "My name is Lynda Jayne" goes here. Reuse BreathworkSection by giving it props. -->
-	<TestimonialSection />
-	<CtaSection
-		title="Discover your path to your best self"
-		text="Every journey begins with a single breath. Take the first step toward greater calm, clarity, and connection—we’ll guide you every step of the way."
-		buttonText="Plan a free intake"
-		buttonHref="/contact/"
-	/>
+<BaseLayout pageTitle={home.title}>
+  <Sections sections={home.sections} />
 </BaseLayout>
