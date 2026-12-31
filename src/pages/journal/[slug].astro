@@ -23,7 +23,7 @@ export async function getStaticPaths() {
     title,
     intro,
     date,
-    category,
+    "category": category->title,
     image,
     "slug": slug.current,
     body
@@ -49,7 +49,7 @@ const moreArticles = await sanityClient.fetch<Article[]>(
     `*[_type == "article" && slug.current != $slug] | order(date desc)[0...3]{
     title,
     "slug": slug.current,
-    category,
+    "category": category->title,
     image,
     intro
   }`,

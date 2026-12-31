@@ -17,7 +17,7 @@ const articles = await sanityClient.fetch<Article[]>(`
     title,
     intro,
     date,
-    category,
+    "category": category->title,
     image,
     "slug": slug.current
   }
