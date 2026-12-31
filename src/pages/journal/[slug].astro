@@ -1,0 +1,113 @@
+---
+import { sanityClient } from "sanity:client";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import Button from "../../components/Button.astro";
+import { PortableText } from "astro-portabletext";
+import SanityImage from "../../components/SanityImage.astro";
+
+type Article = {
+    title: string;
+    intro: string;
+    date: string;
+    category: string;
+    image?: any;
+    slug: string;
+    body: any;
+};
+
+export async function getStaticPaths() {
+    const articles = await sanityClient.fetch<Article[]>(
+        `
+  *[_type == "article"]{
+    title,
+    intro,
+    date,
+    category,
+    image,
+    "slug": slug.current,
+    body
+  }
+`,
+    );
+
+    return articles.map((article) => ({
+        params: { slug: article.slug },
+        props: { article },
+    }));
+}
+
+const { article } = Astro.props;
+
+const date = new Date(article.date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+});
+
+const moreArticles = await sanityClient.fetch<Article[]>(
+    `*[_type == "article" && slug.current != $slug] | order(date desc)[0...3]{
+    title,
+    "slug": slug.current,
+    category,
+    image,
+    intro
+  }`,
+    { slug: article.slug },
+);
+---
+
+<BaseLayout pageTitle={article.title}>
+    <article class="bg-breath pt-xl pb-sm">
+        <div class="page-container flex flex-col gap-5xl lg:gap-spacing-sm">
+            <h1 class="display-lg">{article.title}</h1>
+
+            <div class="relative">
+                <SanityImage
+                    image={article.image}
+                    loading="eager"
+                    class="aspect-4/3 w-full rounded-md object-cover md:aspect-1312/736"
+                />
+
+                <div
+                    class:list={[
+                        "flex gap-2xs",
+                        article.image && "absolute top-gap-rg left-gap-rg",
+                    ]}
+                >
+                    <span class="body-2xs flex h-gap-xl items-center rounded-full bg-white px-gap-sm">
+                        {article.category}
+                    </span>
+                    <span class="body-2xs flex h-gap-xl items-center rounded-full bg-white px-gap-sm">
+                        {date}
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-5xl md:w-cols-8/12 lg:ml-cols-1/12 lg:w-cols-6/12 lg:gap-spacing-sm">
+                <p class="display-2xs border-b border-soil/20 pb-gap-2xl leading-[1.1]">
+                    {article.intro}
+                </p>
+
+                <div class="rich-text">
+                    <PortableText value={article.body} />
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <section class="bg-breath pt-sm pb-sm lg:pb-md">
+        <div class="page-container flex flex-col gap-3xl">
+            <div class="flex flex-wrap items-end justify-between gap-xl">
+                <h2 class="display-lg">Keep reading</h2>
+                <Button href="/journal/">All stories</Button>
+            </div>
+
+            <div class="grid items-start gap-2xl md:grid-cols-2 lg:grid-cols-3">
+                {moreArticles.map((article) => (
+                    <ArticleCard {...article}/>
+                ))}
+            </div>
+        </div>
+    </section>
+</BaseLayout>

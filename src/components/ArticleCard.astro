@@ -1,0 +1,46 @@
+---
+import SanityImage from "./SanityImage.astro";
+import arrow from "../assets/icons/arrow.svg";
+
+export interface Props {
+  title: string;
+  intro: string;
+  category: string;
+  slug: string;
+  image?: any;
+  smallPhoto?: boolean; // the lower photo in the middle column
+}
+
+const { title, intro, category, slug, image, smallPhoto = false } = Astro.props;
+---
+
+<article class="border-l border-soil/20 pl-gap-lg lg:pl-gap-2xl">
+  <a href={`/journal/${slug}/`} class="flex flex-col gap-xl">
+    <div class="relative">
+      <SanityImage
+        image={image}
+        sizes="(min-width: 64rem) 26vw, (min-width: 48rem) 42vw, 90vw"
+        class:list={["aspect-330/413 w-full rounded-rg object-cover", { "lg:aspect-287/230": smallPhoto }]}
+      />
+      <span
+        class:list={[
+          "body-2xs inline-flex h-[2.8rem] items-center rounded-full px-[1rem] text-white",
+          image ? "absolute top-gap-sm left-gap-sm bg-black/20 backdrop-blur-[1rem]" : "bg-soil",
+        ]}
+      >
+        {category}
+      </span>
+    </div>
+
+    <div class="flex flex-col items-start gap-lg lg:pr-[7.2rem]">
+      <div class="flex flex-col gap-rg">
+        <h2 class="display-2xs">{title}</h2>
+        <p class="body-sm font-medium">{intro}</p>
+      </div>
+
+      <span class="flex h-gap-xl w-gap-3xl items-center justify-center rounded-full bg-white">
+        <img src={arrow.src} alt="" class="size-gap-rg -rotate-90" />
+      </span>
+    </div>
+  </a>
+</article>

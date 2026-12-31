@@ -1,0 +1,39 @@
+---
+import { sanityClient } from "sanity:client";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+
+type Article = {
+    title: string;
+    intro: string;
+    date: string;
+    category: string;
+    image?: any;
+    slug: string;
+};
+
+const articles = await sanityClient.fetch<Article[]>(`
+  *[_type == "article"] | order(date desc){
+    title,
+    intro,
+    date,
+    category,
+    image,
+    "slug": slug.current
+  }
+`);
+---
+
+<BaseLayout pageTitle="Journal">
+    <section class="bg-breath pt-xl pb-sm lg:pb-md">
+        <div class="page-container flex flex-col gap-5xl lg:gap-spacing-sm">
+            <h1 class="display-xl max-w-[7em]">Read my journey through life</h1>
+
+            <div class="grid items-start gap-2xl md:grid-cols-2 lg:grid-cols-3">
+                {articles.map((article, index) => (
+                    <ArticleCard {...article} smallPhoto={index % 3 === 1} />
+                ))}
+            </div>
+        </div>
+    </section>
+</BaseLayout>
